@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Leona Liu — Creative × Brand × AI</title>
+<meta name="description" content="Leona Liu（刘力源）品牌视觉、内容与 AI 创意作品集">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="media/icon-192.png">
+<link rel="apple-touch-icon" href="media/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+
+<header class="hdr">
+  <div class="l">Leona Liu<span class="tagline"><br>I design brand visuals<br>and the stories behind them.</span></div>
+  <div class="r">Creative × Brand × AI<br>Shanghai · 2027<br><a class="present" href="present.html">Present ↗</a></div>
+</header>
+
+<section class="hero" id="top">
+  <canvas id="strap" aria-hidden="true"></canvas>
+  <div class="badge" id="badge" aria-label="Leona Liu 工牌，可拖拽，双击翻面">
+    <div class="clip"></div>
+    <div class="flip">
+      <div class="face front"><div class="card">
+        <div class="bar"><span>ACCESS</span><span>2027</span></div>
+        <div class="body">
+          <img class="pic" data-bind="portrait" alt="Leona Liu">
+          <div class="nm">Leona<br>Liu</div>
+          <div class="zh" data-bind="nameZh"></div>
+          <div class="role"><span data-bind="role"></span><span>SH</span></div>
+          <div class="code"></div>
+        </div>
+      </div></div>
+      <div class="face back"><div class="card backc">
+        <div class="bar"><span>CONTACT</span><span>↺</span></div>
+        <div class="body">
+          <div class="big">Let's<br>make it<br>together.</div>
+          <div><div class="eyebrow">Email</div><a data-bind-href="mailto" data-bind="email"></a></div>
+          <div class="eyebrow">双击翻回</div>
+        </div>
+      </div></div>
+    </div>
+  </div>
+  <div class="hint">拖拽工牌 <b>·</b> 双击翻面</div>
+  <h1 class="giant">Leona <em>Liu</em></h1>
+</section>
+
+<section class="intro" id="about">
+  <div class="eyebrow">( About )</div>
+  <p id="intro"></p>
+</section>
+
+<section class="board" id="work">
+  <div class="head eyebrow"><span>( Index · 洞洞板 )</span><span id="boardHint">Hover 晃一晃 · 点击打开</span></div>
+  <div class="board-wrap">
+    <aside class="legend" id="legend"></aside>
+    <div class="pegs" id="pegs"></div>
+  </div>
+</section>
+
+<section class="desk" id="comi">
+  <div class="desk-cap">
+    <div class="eyebrow">( 01 · AI 产品 · 品牌宣传片 )</div>
+    <h3 class="rv">COMI</h3>
+    <p class="rv">换个模型，接着聊。一个让不同 AI 共享记忆的产品，和它的 23 秒宣传片。</p>
+    <button class="play-btn rv" id="playBtn"><span>▶</span> 点屏幕播放宣传片</button>
+  </div>
+  <div class="rig" id="rig">
+    <div class="monitor">
+      <button class="screen" id="screen" aria-label="全屏播放 COMI 宣传片">
+        <video id="mini" muted loop playsinline preload="metadata" poster="media/comi-film-poster.jpg">
+          <source src="media/comi-film.mp4" type="video/mp4">
+        </video>
+        <span class="glare"></span>
+        <span class="tap">▶</span>
+      </button>
+      <div class="chin"><i></i></div>
+      <div class="neck"></div><div class="base"></div>
+    </div>
+    <div class="tower" aria-hidden="true">
+      <div class="glass">
+        <div class="fan f1"><i></i></div><div class="fan f2"><i></i></div><div class="fan f3"><i></i></div>
+        <div class="gpu"><b>RTX</b></div>
+      </div>
+      <div class="io"><span class="led"></span><span></span><span></span></div>
+    </div>
+    <div class="kb" aria-hidden="true"></div><div class="mouse" aria-hidden="true"></div>
+    <div class="tabletop" aria-hidden="true"></div>
+  </div>
+</section>
+
+<section class="stats">
+  <div class="eyebrow">( In numbers )</div>
+  <h2>用数据说话。</h2>
+  <div class="grid" id="stats"></div>
+</section>
+
+<div id="cases"></div>
+
+<section class="about" id="contact">
+  <div class="eyebrow">( Contact )</div>
+  <div>
+    <div class="big">一起做点<br>好看的东西：<br><a id="mail"></a></div>
+    <div class="links">
+      <a href="https://pm.leona-liu.com" target="_blank" rel="noopener">COMI 产品作品集 ↗</a>
+      <a href="https://creative.leona-liu.com" target="_blank" rel="noopener">插画与 IP 作品集 ↗</a>
+      <a href="present.html">面试演示模式 ↗</a>
+    </div>
+  </div>
+</section>
+<div class="theater" id="theater" aria-hidden="true">
+  <div class="th-bg"></div>
+  <div class="th-box" id="thBox"><video id="big" playsinline controls preload="none" poster="media/comi-film-poster.jpg"><source src="media/comi-film.mp4" type="video/mp4"></video></div>
+  <button class="th-close" id="thClose" aria-label="关闭">关闭 ✕</button>
+</div>
+<footer class="foot"><span>© 2026 Leona Liu</span><a href="#top">Back to top ↑</a></footer>
+
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script src="js/content.js"></script>
+<script src="js/lanyard.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "name": "Leona Liu — Portfolio",
+  "short_name": "Leona Liu",
+  "start_url": "present.html",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#09318D",
+  "theme_color": "#09318D",
+  "icons": [
+    { "src": "media/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "media/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
