@@ -73,9 +73,7 @@
   <div class="rig" id="rig">
     <div class="monitor">
       <button class="screen" id="screen" aria-label="全屏播放 COMI 宣传片">
-        <video id="mini" muted loop playsinline preload="metadata" poster="media/comi-film-poster.jpg">
-          <source src="media/comi-film.mp4" type="video/mp4">
-        </video>
+        <video id="mini" muted loop playsinline webkit-playsinline autoplay preload="metadata" poster="media/comi-film-poster.jpg" src="media/comi-film.mp4"></video>
         <span class="glare"></span>
         <span class="tap">▶</span>
       </button>
@@ -115,7 +113,7 @@
 </section>
 <div class="theater" id="theater" aria-hidden="true">
   <div class="th-bg"></div>
-  <div class="th-box" id="thBox"><video id="big" playsinline controls preload="none" poster="media/comi-film-poster.jpg"><source src="media/comi-film.mp4" type="video/mp4"></video></div>
+  <div class="th-box" id="thBox"><video id="big" playsinline webkit-playsinline controls preload="metadata" poster="media/comi-film-poster.jpg" src="media/comi-film.mp4"></video></div>
   <button class="th-close" id="thClose" aria-label="关闭">关闭 ✕</button>
 </div>
 <footer class="foot"><span>© 2026 Leona Liu</span><a href="#top">Back to top ↑</a></footer>

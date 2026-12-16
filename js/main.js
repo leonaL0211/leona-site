@@ -88,8 +88,11 @@
   function openTheater() {
     const from = rectOf(screenEl);
     th.classList.add("on"); th.setAttribute("aria-hidden", "false");
-    big.currentTime = mini.currentTime || 0; big.muted = false;
-    big.play().catch(() => { big.muted = true; big.play().catch(() => {}); });
+    // 必须在点击的同一时刻调用 play()，iOS 才允许带声音播放
+    big.muted = false;
+    if (big.readyState === 0) big.load();
+    const p = big.play();
+    if (p) p.catch(() => { big.muted = true; big.play().catch(() => {}); });
     if (window.gsap) {
       gsap.set(box, { ...from, borderRadius: 10 });
       gsap.to(box, { ...fullRect(), borderRadius: 0, duration: 0.85, ease: "expo.inOut" });
