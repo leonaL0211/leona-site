@@ -13,17 +13,50 @@ window.SITE = {
   portrait: "media/portrait.jpg", // TODO 换高清照片（建议 800×1000 以上）
   presentFor: "DIY 品牌视觉 · 2026.12.22", // 演示模式封面右下角，换公司时改这里
 
-  // 首屏一段话定位（Hugo Hoppmann 式：身份+城市+硬成果+自有项目）
-  // TODO 等 Leon 定稿
-  intro:
-    "我是刘力源，一个在上海做品牌视觉与内容的设计师。在捷成消费品，我为 Vita Coco、巴黎水与圣培露做社媒内容与达人合作，单篇视频曝光 321 万+；业余时间，我养大了一个叫“三只鹦鹉”的原创 IP，也用 AI 独立做出了一款记忆工具 COMI。",
+  // 关于我（首页 About 区 & 演示模式第 2 页共用）
+  about: {
+    claim: ["Creative by nature.", "Strategic by practice."],
+    zh: "用角色和视觉，把品牌的故事讲给对的人。",
+    bio: [
+      "我是刘力源，一个在上海做品牌视觉与内容的设计师。目前在捷成消费品 Wellness 市场部实习，参与 Vita Coco、巴黎水与圣培露三个国际饮品品牌的内容策划、IP 开发、达人合作与渠道视觉，单篇视频曝光 321 万+。",
+      "我习惯先找用户洞察，再落到视觉和内容：原创 IP《三只鹦鹉的生活诗》让我学会经营一个角色，联合主创的两本绘本让我走完了商业出版的全流程，用 AI 独立做出 COMI，则把我的设计从画面延伸到了产品。",
+    ],
+    experience: [
+      { time: "2026.07 — 至今", title: "多品牌营销实习", org: "捷成消费品（中国）· Wellness 市场部",
+        line: "Vita Coco 椰子水 · Perrier 巴黎水 · S.Pellegrino 圣培露",
+        tags: ["内容策划", "小椰子 IP", "达人合作", "渠道视觉", "数据复盘"] },
+      { time: "2026 — 至今", title: "AI 产品设计与开发", org: "COMI · 个人项目",
+        line: "多模型共享记忆工具，从 0 到 1 完成定义、设计与开发",
+        tags: ["产品定义", "UI 设计", "品牌宣传片", "Vibe Coding"] },
+      { time: "2025 — 至今", title: "原创 IP 主创与内容运营", org: "《三只鹦鹉的生活诗》",
+        line: "“一颗汤圆”小红书 + 抖音双平台",
+        tags: ["角色体系", "漫画叙事", "包装衍生", "账号运营"] },
+      { time: "2023 — 至今", title: "出版与商业插画", org: "安徽少年儿童出版社 · 中国日报",
+        line: "联合主创绘本 2 册 · 药食同源系列插画",
+        tags: ["绘本", "商业插画"] },
+    ],
+    education: [
+      { time: "2024 — 2027", school: "四川美术学院", degree: "硕士 · 美术与书法（美术教育与社会美育方向）" },
+      { time: "2019 — 2020", school: "佛罗伦萨美术学院", degree: "插画专业 · 交换" },
+      { time: "2017 — 2021", school: "四川美术学院", degree: "本科 · 艺术教育" },
+    ],
+    highlights: [
+      { big: "2 册", text: "联合主创绘本，海外版权由美国圣智集团购买，输出新加坡" },
+      { big: "5,000+", text: "原创 IP 双平台粉丝（小红书 + 抖音）" },
+      { big: "6 万+", text: "累计获赞与收藏" },
+      { big: "BIBF", text: "国际插画比赛包装赛道入围（长名单）" },
+    ],
+    focus: ["品牌视觉", "内容增长", "AI 创意应用"],
+    skills: ["品牌主视觉", "IP 设计", "视觉叙事", "AIGC 工作流", "内容策划", "数据复盘", "交互设计", "Vibe Coding"],
+    tools: ["Figma", "Photoshop", "Illustrator", "Procreate", "Midjourney", "Nano Banana", "ChatGPT", "Claude"],
+  },
 
   // 大数字区：只放核实过的数
   stats: [
     { value: 321, suffix: "万+", label: "单篇视频曝光", note: "Vita Coco 品牌小号 · 职场主题原创视频" },
     { value: 202, suffix: "万+", label: "单篇视频观看", note: "同上" },
     { value: 53.9, suffix: "%", decimals: 1, label: "完播率", note: "同上" },
-    { value: 5000, suffix: "+", label: "原创 IP 粉丝", note: "“一颗汤圆”小红书 + 抖音 · TODO 更新到最新" },
+    { value: 1.38, suffix: "万+", decimals: 2, label: "单篇总互动", note: "同上" },
   ],
 
   // 洞洞板目录：每个挂件 = 一个板块
@@ -112,8 +145,8 @@ window.SITE = {
     {
       type: "statement",
       kicker: "About",
-      title: "品牌视觉 × 内容 × AI",
-      body: "TODO 一段话定位（与首页同步或更口语）。",
+      title: "Creative by nature. Strategic by practice.",
+      body: "在捷成消费品做 Vita Coco、巴黎水与圣培露的品牌内容与视觉；业余经营原创 IP《三只鹦鹉的生活诗》，联合主创两本绘本，也用 AI 独立做出了 COMI。",
       notes: "30 秒讲清：我是谁、做过什么、为什么来这个岗位。",
     },
     {

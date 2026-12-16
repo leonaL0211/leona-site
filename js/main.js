@@ -15,8 +15,18 @@
   document.querySelectorAll("[data-bind-href=mailto]").forEach((a) => (a.href = "mailto:" + S.email));
   const mail = $("#mail"); mail.textContent = S.email; mail.href = "mailto:" + S.email;
 
-  // 一段话定位：数字高亮
-  $("#intro").innerHTML = esc(S.intro).replace(/(\d[\d.]*\s?万\+|\d[\d.]*%)/g, '<span class="hl">$1</span>');
+  /* ---------- 关于我 ---------- */
+  const A = S.about, hl = (t) => esc(t).replace(/(\d[\d.,]*\s?万\+|\d[\d.]*%)/g, '<span class="hl">$1</span>');
+  $("#pfClaim").innerHTML = `${esc(A.claim[0])}<br><em>${esc(A.claim[1])}</em>`;
+  $("#pfZh").textContent = A.zh;
+  $("#pfBio").innerHTML = A.bio.map((t) => `<p>${hl(t)}</p>`).join("");
+  $("#pfExp").innerHTML = A.experience.map((e) => `<li class="rv"><span class="tm mono">${esc(e.time)}</span>
+      <div class="ti">${esc(e.title)}</div><div class="og">${esc(e.org)}</div><div class="ln">${esc(e.line)}</div>
+      <div class="tg">${e.tags.map(esc).join(" · ")}</div></li>`).join("");
+  $("#pfEdu").innerHTML = A.education.map((e) => `<li><span class="tm mono">${esc(e.time)}</span><b>${esc(e.school)}</b><span>${esc(e.degree)}</span></li>`).join("");
+  $("#pfHl").innerHTML = A.highlights.map((h) => `<li><b>${esc(h.big)}</b><span>${esc(h.text)}</span></li>`).join("");
+  const chips = (a) => a.map((x) => `<span>${esc(x)}</span>`).join("");
+  $("#pfFocus").innerHTML = chips(A.focus); $("#pfSkills").innerHTML = chips(A.skills); $("#pfTools").innerHTML = chips(A.tools);
 
   /* ---------- 洞洞板目录 ---------- */
   const list = S.projects.filter((p) => !p.concept || showConcept);
@@ -148,8 +158,7 @@
   gsap.from(".hero .giant", { yPercent: 40, opacity: 0, duration: 1.4, ease: "expo.out", delay: 0.15 });
 
   // 段落逐词浮现
-  const intro = $("#intro");
-  gsap.from(intro, { opacity: 0, y: 40, duration: 1.1, ease: "expo.out", scrollTrigger: { trigger: intro, start: "top 80%" } });
+  gsap.from([".pf-claim", ".pf-zh", ".pf-bio"], { opacity: 0, y: 40, duration: 1.1, stagger: 0.1, ease: "expo.out", scrollTrigger: { trigger: ".profile", start: "top 75%" } });
 
   // 通用浮现
   gsap.utils.toArray(".rv").forEach((el) =>
