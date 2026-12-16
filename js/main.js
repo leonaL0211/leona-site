@@ -79,6 +79,9 @@
     <div class="lb">${esc(s.label)}</div><div class="nt">${esc(s.note)}</div></div>`).join("");
 
   /* ---------- 小电脑 → 全屏放映 ---------- */
+  // 手机和平板用 720p 轻量版视频（约为原来的三分之一大小），加载更快
+  const small = matchMedia("(max-width: 1366px) and (pointer: coarse)").matches;
+  if (small) ["#mini", "#big"].forEach((id) => { const v = $(id); v.src = "media/comi-film-720.mp4"; v.load(); });
   const mini = $("#mini"), big = $("#big"), th = $("#theater"), box = $("#thBox"), screenEl = $("#screen");
   const rectOf = (el) => { const r = el.getBoundingClientRect(); return { left: r.left, top: r.top, width: r.width, height: r.height }; };
   const fullRect = () => {

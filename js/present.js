@@ -41,6 +41,8 @@
         <div class="mail on-in d1"><span>${esc(S.email)}</span><span>Leona Liu · ${esc(S.nameZh)}</span></div></section>`,
   };
 
+  // 触屏设备（iPad / 手机）换成 720p 轻量版视频
+  if (matchMedia("(pointer: coarse)").matches) S.slides.forEach((s) => { if (s.src) s.src = s.src.replace("comi-film.mp4", "comi-film-720.mp4"); });
   const deck = document.getElementById("deck");
   deck.innerHTML = S.slides.map((s) => (R[s.type] || R.statement)(s)).join("");
   const slides = [...deck.children];
