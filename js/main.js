@@ -156,9 +156,9 @@
     `<section class="cm-ch cm-pet" data-ch="2">
       ${cmHead("02", "桌面陪伴", `不用 loading，<br>用<em>身体语言</em>。`, "explore")}
       <div class="cm-states">${PET.states.map((s) => `<figure class="cm-state">
-        <img src="media/comi/pet-${s.gif}.webp" alt="COMI ${esc(s.now)}" loading="lazy">
+        <img src="media/comi/pet-${s.gif}.gif" alt="COMI ${esc(s.now)}" loading="lazy">
         <figcaption><b>${esc(s.k)}</b><span><s>${esc(s.old)}</s> → ${esc(s.now)}</span></figcaption></figure>`).join("")}</div>
-      <div class="cm-idle"><span class="eyebrow">随机动作轮换</span>${PET.idle.map((g) => `<img src="media/comi/pet-${g}.webp" alt="" loading="lazy">`).join("")}<span class="cm-src">基于开源项目 Clawd on desk 的形态探索</span></div>
+      <div class="cm-idle"><span class="eyebrow">随机动作轮换</span>${PET.idle.map((g) => `<img src="media/comi/pet-${g}.gif" alt="" loading="lazy">`).join("")}<span class="cm-src">基于开源项目 Clawd on desk 的形态探索</span></div>
     </section>`,
     // 03 问题
     `<section class="cm-ch cm-why" data-ch="3">
