@@ -67,8 +67,7 @@ window.SITE = {
       list: ["AI 产品设计", "品牌宣传片", "交互与记忆机制"] },
     { kind: "id", no: "03", title: "Brand Cases", zh: "国际消费品牌营销", href: "#vitacoco", sub: "Vita Coco · Perrier · S.Pellegrino" },
     { kind: "oval", no: "04", title: "Illustration", zh: "插画 · 出版 · 原创 IP", href: "#parrots", chips: ["原创 IP", "绘本", "包装", "商业插画"] },
-    { kind: "note", no: "05", title: "Proposal", zh: "华硕概念提案", href: "#asus", concept: true },
-    { kind: "mail", no: "06", title: "Contact", zh: "联系方式", href: "#contact" },
+    { kind: "mail", no: "05", title: "Contact", zh: "联系方式", href: "#contact" },
   ],
   legend: { title: "Leona Liu Portfolio", sub: "Where brand meets AI.", claim: ["Brands,", "Stories", "& <em>AI visuals.</em>"] },
 
@@ -120,34 +119,21 @@ window.SITE = {
       year: "2023—",
       cover: null, // TODO
     },
-    {
-      id: "asus",
-      no: "06",
-      title: "ProArt · 静默工坊",
-      line: "算力退场，灵感留白。",
-      tags: ["概念提案", "主视觉", "小红书内容"],
-      year: "2026",
-      cover: null, // TODO Leona 出图
-      concept: true, // 个人概念提案，非官方
-    },
   ],
 
   /* ----------------------------------------------------------
      面试演示模式（present.html）页序
-     type: cover | statement | story | video | stats | case | proposal | grid | end
-     notes: 讲稿提示，只在按 N / 点「讲稿」时显示
+     type: cover | statement | story | video | stats | case | grid | end
      ---------------------------------------------------------- */
   slides: [
     {
       type: "cover",
-      notes: "开场：问好，自我介绍一句。",
     },
     {
       type: "statement",
       kicker: "About",
       title: "Creative by nature. Strategic by practice.",
       body: "在捷成消费品做 Vita Coco、巴黎水与圣培露的品牌内容与视觉；业余经营原创 IP《三只鹦鹉的生活诗》，联合主创两本绘本，也用 AI 独立做出了 COMI。",
-      notes: "30 秒讲清：我是谁、做过什么、为什么来这个岗位。",
     },
     {
       type: "story",
@@ -160,8 +146,6 @@ window.SITE = {
         "笔记本电池、导热片也是自己换的",
       ],
       image: null, // TODO 自己电脑的照片（可选）
-      notes:
-        "收尾那句一定要说：因为是从小白一路踩坑过来的，清楚新手在哪犹豫，这正是种草内容最该去说服的地方。",
     },
     {
       type: "video",
@@ -169,7 +153,6 @@ window.SITE = {
       title: "换个模型，接着聊。",
       src: "media/comi-film.mp4",
       poster: "media/comi-film-poster.jpg",
-      notes: "说明：一个下午完成；哪些是 AI 生成，哪些是自己的分镜、文案、配色和那条对齐线。",
     },
     {
       type: "case",
@@ -177,13 +160,11 @@ window.SITE = {
       title: "把“记忆”做成看得见的结构",
       image: "media/comi-layers.jpg",
       points: ["对话 / 记忆 / 上下文 / 模型 分层示意", "从扁平陪伴感，到玻璃质感的发布片语言", "TODO 补一条"],
-      notes: "可以把网站截图和宣传片放一起讲：同一个角色，两种调性。",
     },
     {
       type: "stats",
       kicker: "02 · Vita Coco",
       title: "一条职场视频的数据",
-      notes: "讲清个人贡献与归因的局限：选题判断是我的，平台推荐有偶然性。",
     },
     {
       type: "case",
@@ -191,7 +172,6 @@ window.SITE = {
       title: "TODO 小椰子 IP",
       image: null,
       points: ["从品牌视觉元素提炼角色", "人设与比例规范", "科普动画 · 9 款动态表情 · 桌宠原型"],
-      notes: "这是“在别人的品牌框架里做设计”的证据。",
     },
     {
       type: "case",
@@ -199,28 +179,16 @@ window.SITE = {
       title: "TODO",
       image: null,
       points: ["10 位垂类达人筛选与合作", "天猫专供组合装视觉", "山姆渠道搭配售卖"],
-      notes: "",
     },
     {
       type: "grid",
       kicker: "04 · 三只鹦鹉的生活诗",
       title: "把日常，画成能生长的角色。",
       images: [null, null, null, null], // TODO 4–6 张
-      notes: "证明原创能力即可，别讲太久。",
-    },
-    {
-      type: "proposal",
-      hidden: true, // 2026.12.17 Leon：暂停制作，不纳入主线，保留结构
-      kicker: "06 · 概念提案",
-      title: "ProArt · 静默工坊",
-      subtitle: "算力退场，灵感留白。 Power in Silence. Space for Craft.",
-      image: null, // TODO 主 KV
-      notes: "个人概念提案，非官方。讲洞察 → 主张 → KV → 小红书三连 → 衡量指标。被问到 ROG/吹雪时口头带 BTF 思路。",
     },
     {
       type: "end",
       title: "谢谢",
-      notes: "收尾时问：后续流程和大概时间；这个岗位实习后是否对应正式名额。",
     },
   ],
 };

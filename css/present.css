@@ -62,9 +62,6 @@ body.on-dark .ui{color:rgba(255,255,255,.75)}
 body.on-dark .ui .bar{background:rgba(255,255,255,.25)}
 .ui .bar i{position:absolute;inset:0 auto 0 0;background:var(--pink);transition:width .5s var(--ease)}
 .ui button,.ui a{color:inherit;font-size:12px;letter-spacing:.06em;padding:6px 4px}
-.notes{position:fixed;left:var(--pad);right:var(--pad);bottom:56px;z-index:30;background:rgba(6,34,95,.94);color:#fff;border-radius:10px;padding:16px 20px;font-size:16px;line-height:1.55;display:none;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-.notes.on{display:block}
-.notes .eyebrow{color:var(--pink);margin-bottom:6px}
 
 @media (max-width:820px),(orientation:portrait){
   .cols{grid-template-columns:1fr;align-items:start}

@@ -1,5 +1,5 @@
 /* 面试演示模式
-   键盘：← → / 空格 / PageUp PageDown 翻页，1–9 跳页，N 讲稿，F 全屏
+   键盘：← → / 空格 / PageUp PageDown 翻页，1–9 跳页，F 全屏
    触屏（iPad）：左右滑动翻页；点屏幕左侧 25% 上一页、右侧 25% 下一页 */
 (function () {
   const S = window.SITE;
@@ -49,7 +49,6 @@
   deck.innerHTML = SL.map((s) => (R[s.type] || R.statement)(s)).join("");
   const slides = [...deck.children];
   const num = document.getElementById("num"), prog = document.getElementById("prog");
-  const notes = document.getElementById("notes"), notesText = document.getElementById("notesText");
   let cur = -1;
 
   function go(i) {
@@ -61,7 +60,6 @@
     document.body.classList.toggle("on-dark", el.classList.contains("dark") || el.classList.contains("s-video"));
     num.textContent = String(i + 1).padStart(2, "0") + " / " + String(slides.length).padStart(2, "0");
     prog.style.width = ((i + 1) / slides.length) * 100 + "%";
-    notesText.textContent = SL[i].notes || "（这一页没有讲稿）";
     const v = el.querySelector("video"); if (v) { v.currentTime = 0; v.play().then(() => el.classList.add("playing")).catch(() => {}); }
     if (el.hasAttribute("data-stats")) countUp(el);
     history.replaceState(null, "", "#" + (i + 1));
@@ -90,7 +88,6 @@
     else if (e.key === "Home") go(0);
     else if (e.key === "End") go(slides.length - 1);
     else if (/^[1-9]$/.test(e.key)) go(+e.key - 1);
-    else if (e.key.toLowerCase() === "n") toggleNotes();
     else if (e.key.toLowerCase() === "f") full();
   });
 
@@ -108,13 +105,11 @@
     else poke();
   });
 
-  function toggleNotes() { notes.classList.toggle("on"); }
   function full() {
     const d = document.documentElement;
     if (document.fullscreenElement || document.webkitFullscreenElement) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
     else (d.requestFullscreen || d.webkitRequestFullscreen || (() => {})).call(d);
   }
-  document.getElementById("bNotes").onclick = toggleNotes;
   document.getElementById("bFull").onclick = full;
 
   // 控制条 3 秒无操作自动隐藏

@@ -14,7 +14,6 @@ python3 -m http.server 8000
 
 - 网站首页：http://localhost:8000/
 - 面试演示模式：http://localhost:8000/present.html
-- 看概念提案（默认不公开）：http://localhost:8000/?concept
 
 （直接双击 index.html 也能看，但离线缓存不会生效。）
 
@@ -24,7 +23,6 @@ python3 -m http.server 8000
 
 - 图片和视频放进 `media/`，在 content.js 里写 `media/文件名.jpg`
 - 写成 `null` 的位置会显示带斜纹的「待替换」占位块
-- 演示模式每页的 `notes` 是讲稿，只在按 N 或点「讲稿」时出现
 
 ## 演示模式操作
 
@@ -33,7 +31,6 @@ python3 -m http.server 8000
 | 下一页 | → / 空格 | 左滑，或点屏幕右侧 |
 | 上一页 | ← | 右滑，或点屏幕左侧 |
 | 跳页 | 数字 1–9 | 网址末尾 #页码 |
-| 讲稿 | N | 点「讲稿」 |
 | 全屏 | F | 添加到主屏幕后从图标打开 |
 
 ## iPad 离线演示
