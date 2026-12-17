@@ -136,56 +136,66 @@
     el.addEventListener("keydown", (e) => { if ((e.key === "Enter" || e.key === " ") && e.target === el) { e.preventDefault(); openAcc(el); } });
   });
 
-  /* ---------- 02 COMI：七个章节，底部导航点过去，不滚动 ---------- */
+  /* ---------- 02 COMI：八个章节，底部导航点过去，不滚动 ---------- */
   const C = S.comi;
   const badge = { done: ["已实现", "b-done"], designed: ["已设计", "b-des"], explore: ["探索中", "b-exp"] };
   const bdg = (s) => `<span class="cm-b ${badge[s][1]}">${badge[s][0]}</span>`;
-  const cmHead = (no, k, h) => `<div class="cm-head"><div class="eyebrow">( ${no} · ${esc(k)} )</div><h3>${h}</h3></div>`;
-  const W = C.why, M = C.memory, U = C.ui;
+  const cmHead = (no, k, h, s) => `<div class="cm-head"><div class="eyebrow">( ${no} · ${esc(k)} )${s ? " " + bdg(s) : ""}</div><h3>${h}</h3></div>`;
+  const U = C.ui, PET = C.pet, W = C.why, M = C.memory, T = C.test;
   const chapterHTML = [
-    // 01 问题
-    `<section class="cm-ch cm-why" data-ch="1">
-      ${cmHead("01", "为什么做 COMI", `${esc(W.title[0])}<br>${esc(W.title[1])}<em>${esc(W.title[2])}</em>${esc(W.title[3])}`)}
-      <div class="cm-cards three">${W.cards.map((c, i) => `<div class="cm-card"><span class="mono">0${i + 1}</span><b>${esc(c.k)}</b><p>${esc(c.t)}</p></div>`).join("")}</div>
-      <p class="cm-quote">${esc(W.principle)}</p>
-    </section>`,
-    // 02 能力
-    `<section class="cm-ch cm-feat" data-ch="2">
-      ${cmHead("02", "核心功能", `三项已实现能力，<br><em>一个探索方向。</em>`)}
-      <div class="cm-cards four">${C.features.map((f, i) => `<div class="cm-card${f.s === "explore" ? " ghost" : ""}">
-        <div class="cm-row"><span class="mono">0${i + 1}</span>${bdg(f.s)}</div><b>${esc(f.t)}</b><p>${esc(f.d)}</p><div class="cm-eg">${esc(f.eg)}</div></div>`).join("")}</div>
-    </section>`,
-    // 03 记忆
-    `<section class="cm-ch cm-mem" data-ch="3">
-      ${cmHead("03", "已实现 · 记忆如何形成", `不只保存对话，<br>而是判断<em>什么值得被记住。</em>`)}
-      <ol class="cm-flow">${M.steps.map((s, i) => `<li${i >= 4 ? ' class="hot"' : ""}><span class="mono">0${i + 1}</span>${esc(s)}</li>`).join("")}</ol>
-      <div class="cm-cards three">${M.actions.map((a) => `<div class="cm-card act"><b>${esc(a.k)}</b><p>${esc(a.t)}</p></div>`).join("")}</div>
-      <p class="cm-note">${esc(M.note)}</p>
-    </section>`,
-    // 04 界面
-    `<section class="cm-ch cm-ui" data-ch="4">
+    // 01 样子
+    `<section class="cm-ch cm-ui" data-ch="1">
       <div class="cm-ui-tx">
-        ${cmHead("04", "产品界面", `COMI 的样子`)}
+        ${cmHead("01", "产品界面", `COMI 的<em>样子</em>`)}
         <p class="cm-lead">${esc(U.line)}</p>
-        <div class="cm-theme" role="group" aria-label="切换主题"><button class="on" data-theme="light">浅色</button><button data-theme="dark">深色</button></div>
-        <div class="cm-rename"><b>从“Memory”到“关于你”</b><p>${esc(U.rename)}</p></div>
+        <div class="cm-theme" role="group" aria-label="切换主题"><button class="on" data-theme="light">☀ 浅色</button><button data-theme="dark">☾ 深色</button></div>
       </div>
       <div class="cm-phones">${U.screens.map((s) => `<figure class="cm-phone"><div class="scr"><img src="media/comi/ui-${s.k}-light.webp" data-k="${s.k}" alt="COMI ${esc(s.cap)}" loading="lazy"></div><figcaption>${esc(s.cap)}</figcaption></figure>`).join("")}</div>
     </section>`,
-    // 05 决策
-    `<section class="cm-ch cm-dec" data-ch="5">
-      ${cmHead("05", "产品决策日志", `三个决策，<br><em>都是减法。</em>`)}
+    // 02 桌宠
+    `<section class="cm-ch cm-pet" data-ch="2">
+      ${cmHead("02", "桌面陪伴", `不用 loading，<br>用<em>身体语言</em>。`, "explore")}
+      <div class="cm-states">${PET.states.map((s) => `<figure class="cm-state">
+        <img src="media/comi/pet-${s.gif}.webp" alt="COMI ${esc(s.now)}" loading="lazy">
+        <figcaption><b>${esc(s.k)}</b><span><s>${esc(s.old)}</s> → ${esc(s.now)}</span></figcaption></figure>`).join("")}</div>
+      <div class="cm-idle"><span class="eyebrow">随机动作轮换</span>${PET.idle.map((g) => `<img src="media/comi/pet-${g}.webp" alt="" loading="lazy">`).join("")}<span class="cm-src">基于开源项目 Clawd on desk 的形态探索</span></div>
+    </section>`,
+    // 03 问题
+    `<section class="cm-ch cm-why" data-ch="3">
+      ${cmHead("03", "为什么做 COMI", `AI 会完成任务，<br>如何才能<em>持续理解</em>一个人？`)}
+      <div class="cm-cards three">${W.cards.map((c, i) => `<div class="cm-card"><span class="mono">0${i + 1}</span><b>${esc(c.k)}</b><p>${esc(c.t)}</p></div>`).join("")}</div>
+      <p class="cm-quote">${esc(W.principle)}</p>
+    </section>`,
+    // 04 能力
+    `<section class="cm-ch cm-feat" data-ch="4">
+      ${cmHead("04", "核心功能", `三项已实现，<br><em>一个在路上。</em>`)}
+      <div class="cm-cards four">${C.features.map((f, i) => `<div class="cm-card${f.s === "explore" ? " ghost" : ""}">
+        <div class="cm-row"><span class="mono">0${i + 1}</span>${bdg(f.s)}</div><b>${esc(f.t)}</b><p>${esc(f.d)}</p></div>`).join("")}</div>
+    </section>`,
+    // 05 记忆
+    `<section class="cm-ch cm-mem" data-ch="5">
+      ${cmHead("05", "记忆如何形成", `不只保存对话，<br>而是判断<em>什么值得记住。</em>`, "done")}
+      <ol class="cm-flow">${M.steps.map((s, i) => `<li${i >= 4 ? ' class="hot"' : ""}><span class="mono">0${i + 1}</span>${esc(s)}</li>`).join("")}</ol>
+      <div class="cm-cards three">${M.actions.map((a) => `<div class="cm-card act"><b>${esc(a.k)}</b><p>${esc(a.t)}</p></div>`).join("")}</div>
+    </section>`,
+    // 06 测试
+    `<section class="cm-ch cm-test" data-ch="6">
+      <div class="cm-test-top">
+        ${cmHead("06", "用户测试 · N=4", `用户要的不是更多功能，<br>而是<em>可以延续的关系。</em>`)}
+        <ul class="cm-sig">${T.signals.map((s) => `<li><b class="mono">${esc(s.big)}</b><span>${esc(s.t)}</span></li>`).join("")}</ul>
+      </div>
+      <div class="cm-who">${T.who.map((w) => `<span>${esc(w)}</span>`).join("")}</div>
+      <div class="cm-ev">${T.evidence.map((e, i) => `<figure class="cm-evi">
+        <button class="cm-shot" data-ev="${i}" aria-label="放大查看原始对话"><img src="media/comi/ev-${e.img}.webp" alt="用户测试原始对话：${esc(e.k)}" loading="lazy"></button>
+        <figcaption><b>${esc(e.k)}</b><p>${esc(e.t)}</p></figcaption></figure>`).join("")}</div>
+    </section>`,
+    // 07 决策
+    `<section class="cm-ch cm-dec" data-ch="7">
+      ${cmHead("07", "产品决策日志", `三个决策，<br><em>都是减法。</em>`)}
       <div class="cm-cards three">${C.decisions.map((d, i) => `<div class="cm-card">
-        <div class="cm-row"><span class="mono">决策 0${i + 1}</span><span class="cm-b b-done">${esc(d.k)}</span></div><b>${esc(d.t)}</b><p>${esc(d.d)}</p>
+        <div class="cm-row"><span class="mono">决策 0${i + 1}</span></div><b><em class="cm-verb">${esc(d.k)}</em>${esc(d.t)}</b>
         <div class="cm-ft"><span><i>原来</i>${esc(d.from)}</span><span><i>现在</i>${esc(d.to)}</span></div></div>`).join("")}</div>
       <p class="cm-quote">${esc(C.principle)}</p>
-    </section>`,
-    // 06 验证
-    `<section class="cm-ch cm-val" data-ch="6">
-      ${cmHead("06", "外部信号与用户验证", `构建 → 测试 →<br><em>学习 → 迭代</em>`)}
-      <ul class="cm-sig">${C.signals.map((s) => `<li><b class="mono">${esc(s.big)}</b><span>${esc(s.t)}</span></li>`).join("")}</ul>
-      <ol class="cm-learn">${C.learn.map((l, i) => `<li><span class="mono">洞察 0${i + 1}</span><b>${esc(l.t)}</b><p>${esc(l.d)}</p></li>`).join("")}</ol>
-      <p class="cm-quote">${esc(C.insight)}</p>
       <div class="cm-end"><div class="cm-stack"><span class="eyebrow">一个人 × 一套 AI 工具链</span>${C.stack.map((t) => `<i>${esc(t)}</i>`).join("")}</div>
         <a class="cm-more" href="${esc(C.site)}" target="_blank" rel="noopener">完整产品作品集 ↗</a></div>
     </section>`,
@@ -209,7 +219,7 @@
     if (hasGsap && !instant && from !== i) {
       const dir = i > from ? 1 : -1;
       gsap.fromTo(el, { opacity: 0, x: 40 * dir }, { opacity: 1, x: 0, duration: 0.55, ease: "expo.out", clearProps: "transform" });
-      gsap.fromTo(el.querySelectorAll(".cm-card,.cm-flow li,.cm-phone,.cm-sig li,.cm-learn li"), { opacity: 0, y: 18 },
+      gsap.fromTo(el.querySelectorAll(".cm-card,.cm-flow li,.cm-phone,.cm-sig li,.cm-state,.cm-evi"), { opacity: 0, y: 18 },
         { opacity: 1, y: 0, duration: 0.6, ease: "expo.out", stagger: 0.05, delay: 0.08, clearProps: "transform" });
     }
   };
@@ -223,9 +233,9 @@
     $(".cm-ui").classList.toggle("dark", t === "dark");
     $$(".cm-phone img").forEach((im) => (im.src = `media/comi/ui-${im.dataset.k}-${t}.webp`));
   }));
-  // 键盘 ← → 翻章（只在 COMI 浮窗打开、没有全屏放映时）
+  // 键盘 ← → 翻章（只在 COMI 浮窗打开、没有全屏放映、没有看大图时）
   addEventListener("keydown", (e) => {
-    if ($("#m-comi").hidden || $("#theater").classList.contains("on")) return;
+    if ($("#m-comi").hidden || $("#theater").classList.contains("on") || $("#lb").classList.contains("on")) return;
     if (e.key === "ArrowRight") { e.preventDefault(); cmGo(cm + 1); }
     else if (e.key === "ArrowLeft") { e.preventDefault(); cmGo(cm - 1); }
   });
@@ -233,17 +243,17 @@
 
   // 大图浏览
   const lb = $("#lb"), lbImg = $("#lbImg");
-  let li = 0, lbFrom = null;
+  let li = 0, lbFrom = null, lbSet = gallery;
   const showLb = (i) => {
-    li = (i + gallery.length) % gallery.length;
-    const g = gallery[li];
+    li = (i + lbSet.length) % lbSet.length;
+    const g = lbSet[li];
     lbImg.src = g.src; lbImg.alt = g.cap;
     $("#lbCap").textContent = g.cap;
-    $("#lbNo").textContent = `${String(li + 1).padStart(2, "0")} / ${gallery.length}`;
+    $("#lbNo").textContent = `${String(li + 1).padStart(2, "0")} / ${lbSet.length}`;
     if (hasGsap) gsap.fromTo(lbImg, { opacity: 0, scale: 0.97 }, { opacity: 1, scale: 1, duration: 0.4, ease: "expo.out" });
   };
-  const openLb = (i, from) => {
-    lbFrom = from; lb.classList.add("on"); lb.setAttribute("aria-hidden", "false"); showLb(i);
+  const openLb = (i, from, set = gallery) => {
+    lbSet = set; lbFrom = from; lb.classList.add("on"); lb.setAttribute("aria-hidden", "false"); showLb(i);
     if (hasGsap) gsap.fromTo(".lb-bg", { opacity: 0 }, { opacity: 1, duration: 0.3 });
     setTimeout(() => $(".lb-close").focus({ preventScroll: true }), 30);
   };
@@ -256,6 +266,8 @@
     if (!b.closest(".acc-it").classList.contains("on")) return;
     e.stopPropagation(); openLb(+b.dataset.gi, b);
   }));
+  const evSet = C.test.evidence.map((e) => ({ src: `media/comi/ev-${e.img}.webp`, cap: `用户测试原始对话 · ${e.k}` }));
+  $$(".cm-shot").forEach((b) => b.addEventListener("click", () => openLb(+b.dataset.ev, b, evSet)));
   $("#lbPrev").addEventListener("click", () => showLb(li - 1));
   $("#lbNext").addEventListener("click", () => showLb(li + 1));
   $$("[data-lb-close]").forEach((b) => b.addEventListener("click", closeLb));
@@ -290,7 +302,7 @@
   const obj = {
     key: (b) => `<div class="ring"></div>${keySvg}<div class="obj">${head(b)}<div class="go">→</div></div>`,
     frame: (b) => `<div class="ring"></div><div class="clip2"></div><div class="obj"><div class="inner">${head(b)}
-        ${b.img ? `<img class="cover" src="${esc(b.img)}" alt="" loading="lazy">` : ""}
+        ${b.mascot ? `<div class="cover mc" aria-hidden="true"><span class="mc-comma">,</span><span class="mc-bub">Hi，我是 COMI</span><img src="${esc(b.mascot)}" alt=""><span class="mc-shadow"></span><span class="mc-tag mono">COMMA + I</span></div>` : b.img ? `<img class="cover" src="${esc(b.img)}" alt="" loading="lazy">` : ""}
         <ul>${(b.list || []).map((x, i) => `<li><b>0${i + 1}</b>${esc(x)}</li>`).join("")}</ul></div></div>`,
     id: (b) => `<div class="ring"></div><div class="strap"></div><div class="obj"><div class="inner"><div class="mini">L</div>
         <div>${head(b)}</div><div class="row2"><span>${esc(b.sub || "")}</span><span>→</span></div></div></div>`,
