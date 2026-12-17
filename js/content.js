@@ -67,7 +67,7 @@ window.SITE = {
       list: ["产品定义与设计", "长期记忆机制", "品牌宣传片"] },
     { kind: "id", no: "03", title: "Brand Cases", zh: "国际消费品牌营销", href: "#brand", sub: "Vita Coco · Perrier · S.Pellegrino" },
     { kind: "oval", no: "04", title: "Illustration", zh: "插画 · 出版 · 原创 IP", href: "#art", chips: ["原创 IP", "绘本", "包装", "商业插画"] },
-    { kind: "mail", no: "05", title: "Contact", zh: "联系方式", href: "#contact" },
+    { kind: "mail", no: "05", title: "Contact", zh: "带走名片", href: "#contact" },
   ],
   legend: { title: "Leona Liu Portfolio", sub: "Where brand meets AI.", claim: ["Brands,", "Stories", "& <em>AI visuals.</em>"] },
 

@@ -16,7 +16,6 @@
     if (el.tagName === "IMG") el.src = v; else el.textContent = v;
   });
   $$("[data-bind-href=mailto]").forEach((a) => (a.href = "mailto:" + S.email));
-  const mail = $("#mail"); mail.textContent = S.email; mail.href = "mailto:" + S.email;
 
   /* ---------- 01 About Me（一页式简历） ---------- */
   const A = S.about, hl = (t) => esc(t).replace(/(\d[\d.,]*\s?万\+|\d[\d.]*%)/g, '<span class="hl">$1</span>');
@@ -241,6 +240,50 @@
   });
   cmGo(0, true);
 
+  /* ---------- 05 名片：翻面 · 复制邮箱 · 存进通讯录 ---------- */
+  const bcCard = $("#bcCard");
+  bcCard.addEventListener("click", () => bcCard.classList.toggle("flipped"));
+  // 鼠标悬停时名片轻微倾斜（只在有鼠标的设备）
+  if (matchMedia("(hover:hover) and (pointer:fine)").matches) {
+    const stage = $(".bc-stage");
+    stage.addEventListener("pointermove", (e) => {
+      const r = bcCard.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+      bcCard.style.setProperty("--rx", (-y * 8).toFixed(2) + "deg");
+      bcCard.style.setProperty("--ry", (x * 10).toFixed(2) + "deg");
+    });
+    stage.addEventListener("pointerleave", () => { bcCard.style.setProperty("--rx", "0deg"); bcCard.style.setProperty("--ry", "0deg"); });
+  }
+  const bcCopyTx = $("#bcCopyTx");
+  $("#bcCopy").addEventListener("click", async () => {
+    let ok = false;
+    try { await navigator.clipboard.writeText(S.email); ok = true; } catch (e) {
+      const t = document.createElement("textarea"); t.value = S.email; t.setAttribute("readonly", "");
+      t.style.cssText = "position:fixed;opacity:0"; document.body.appendChild(t); t.select();
+      try { ok = document.execCommand("copy"); } catch (e2) {} t.remove();
+    }
+    bcCopyTx.textContent = ok ? "已复制 ✓" : S.email;
+    setTimeout(() => (bcCopyTx.textContent = "复制邮箱"), 2200);
+  });
+  // vCard：只放邮箱和网站，不放手机号
+  $("#bcSave").addEventListener("click", () => {
+    const v = ["BEGIN:VCARD", "VERSION:3.0", "N:Liu;Leona;;;", `FN:${S.name}（${S.nameZh}）`, `TITLE:${S.role}`,
+      `EMAIL;TYPE=INTERNET:${S.email}`, "URL:https://www.leona-liu.com", `ADR;TYPE=WORK:;;;${S.city};;;China`,
+      "NOTE:品牌视觉 · 内容 · AI 产品", "END:VCARD"].join("\r\n");
+    const url = URL.createObjectURL(new Blob([v], { type: "text/vcard;charset=utf-8" }));
+    const a = document.createElement("a"); a.href = url; a.download = "Leona-Liu.vcf";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+    $(".bc-stage").classList.add("taken");
+  });
+  // 打开浮窗时：名片从信封里抽出来
+  const contactIn = () => {
+    bcCard.classList.remove("flipped"); $(".bc-stage").classList.remove("taken");
+    if (!hasGsap) return;
+    gsap.fromTo(bcCard, { y: 120, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, ease: "expo.out", delay: 0.15, clearProps: "transform,opacity" });
+    gsap.fromTo(".bc-env", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "expo.out", clearProps: "transform,opacity" });
+  };
+
   // 大图浏览
   const lb = $("#lb"), lbImg = $("#lbImg");
   let li = 0, lbFrom = null, lbSet = gallery;
@@ -336,6 +379,7 @@
       gsap.fromTo(panel, { scale: 0.35, opacity: 0, rotation: -4 }, { scale: 1, opacity: 1, rotation: 0, duration: 0.7, ease: "expo.out" });
     }
     if (key === "art") artReset();
+    if (key === "contact") contactIn();
     if (key === "comi") cmGo(0, true);
     if (key === "brand" && hasGsap) countUp();
     setTimeout(() => $(".m-close", m).focus({ preventScroll: true }), 50);
