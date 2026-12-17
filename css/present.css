@@ -44,7 +44,8 @@ ul.pts{counter-reset:i}
 
 /* grid */
 .ig{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:auto}
-.ig .ph,.ig img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:4px}
+.ig .ph,.ig img{width:100%;aspect-ratio:3/4;max-height:52vh;max-height:52svh;object-fit:cover;border-radius:6px}
+.ig img{object-fit:contain;background:var(--blue-l);padding:clamp(8px,1.2vw,16px)}
 
 /* proposal */
 .s-proposal .tag{display:inline-block;font-size:12px;background:var(--pink);color:var(--blue);font-weight:600;padding:3px 8px;border-radius:3px;margin-top:14px}

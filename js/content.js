@@ -262,7 +262,7 @@ window.SITE = {
       type: "grid",
       kicker: "04 · 三只鹦鹉的生活诗",
       title: "把日常，画成能生长的角色。",
-      images: [null, null, null, null], // TODO 4–6 张
+      images: ["media/parrots/id-moli.webp", "media/parrots/poem-2.webp", "media/parrots/night-2.webp", "media/parrots/parfum-1.webp"],
     },
     {
       type: "end",
