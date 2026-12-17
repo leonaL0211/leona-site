@@ -128,7 +128,7 @@ window.SITE = {
   art: {
     entries: [
       { id: "parrots", no: "01", kind: "原创 IP", title: "三只鹦鹉把生活烘焙成诗", en: "Life Poetry of Three Parrots",
-        thumb: "media/parrots/home-3.webp", ready: true },
+        thumb: "media/parrots/cover-night.webp", ready: true },
       { id: "books", no: "02", kind: "出版绘本", title: "《超级游戏力》系列", en: "Picture Books",
         thumb: null, ready: false },
       { id: "chinadaily", no: "03", kind: "特约插画", title: "中国日报特约插画", en: "China Daily",
