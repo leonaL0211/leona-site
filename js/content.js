@@ -121,6 +121,20 @@ window.SITE = {
     },
   ],
 
+  // 03 Brand Cases 入口：三张品牌卡叠在一起，点最前面那张 → 往下滑、叠回最后
+  // tone 决定卡片颜色：blue Vita Coco / green Perrier / pink S.Pellegrino；case 有值才能点进案例
+  brands: [
+    { tone: "blue", no: "01", cat: "Coconut Water", name: "Vita Coco", zh: "椰子水 · 小椰子 IP",
+      line: "账号、IP、数据与品牌协作，一条内容链路跑通。",
+      rows: [["Role", "内容运营 / 品牌 IP"], ["Peak", "321.49 万曝光 · 202.72 万观看"]], case: "vitacoco" },
+    { tone: "green", no: "02", cat: "Sparkling Mineral Water", name: "Perrier", zh: "巴黎水",
+      line: "内容策划、达人合作与渠道视觉。",
+      rows: [["Role", "内容策划 / 达人合作"], ["Status", "案例整理中"]], case: null },
+    { tone: "pink", no: "03", cat: "Sparkling Natural Mineral Water", name: "S.Pellegrino", zh: "圣培露",
+      line: "内容策划、达人合作与渠道视觉。",
+      rows: [["Role", "内容策划 / 渠道视觉"], ["Status", "案例整理中"]], case: null },
+  ],
+
   /* ----------------------------------------------------------
      03 Brand Cases · Vita Coco 浮窗：六个章节，底部导航点过去
      数字口径与作品集一致（小红书后台，截图时累计）；图片在 media/coco/

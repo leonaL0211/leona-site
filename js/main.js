@@ -144,7 +144,7 @@
     prev.addEventListener("click", () => go(cur - 1));
     next.addEventListener("click", () => go(cur + 1));
     addEventListener("keydown", (e) => {
-      if (root.hidden || $("#theater").classList.contains("on") || $("#lb").classList.contains("on")) return;
+      if (root.hidden || $(".cm-stage", root).closest("[hidden]") || $("#theater").classList.contains("on") || $("#lb").classList.contains("on")) return;
       if (e.key === "ArrowRight") { e.preventDefault(); go(cur + 1); }
       else if (e.key === "ArrowLeft") { e.preventDefault(); go(cur - 1); }
     });
@@ -357,6 +357,71 @@
   });
   const vcCh = makeChapters($("#m-brand"), V.chapters, (i) => { if (i === 3) vcCount(); });
 
+  /* ---------- 03 入口：三张品牌卡叠放，点最前面那张 → 往下滑、叠回最后 ---------- */
+  const bsCards = $("#bsCards"), bsBack = $("#bsBack"), bsView = $("#bsView"), vcView = $("#vcView");
+  bsCards.innerHTML = S.brands.map((b, i) => `
+    <div class="bs-card t-${b.tone}" data-i="${i}" role="button" tabindex="-1" aria-label="${esc(b.name + " " + b.zh)}，点击换下一张">
+      <span class="bs-ring" aria-hidden="true"></span>
+      <div class="bs-cat mono">${b.no} / ${esc(b.cat)}</div>
+      <div class="bs-name">${esc(b.name)}</div>
+      <div class="bs-zh">${esc(b.zh)}</div>
+      <p class="bs-line">${esc(b.line)}</p>
+      <dl class="bs-rows">${b.rows.map((r) => `<div><dt class="mono">${esc(r[0])}</dt><dd>${esc(r[1])}</dd></div>`).join("")}</dl>
+      ${b.case ? `<button class="bs-cta" data-case="${b.case}">查看案例 <span>→</span></button>` : `<span class="bs-cta off">案例整理中</span>`}
+    </div>`).join("");
+  const bsEls = $$(".bs-card", bsCards);
+  const pose = (slot) => [{ yPercent: 0, scale: 1, rotation: -1.5, zIndex: 3 }, { yPercent: -13, scale: 0.94, rotation: 2, zIndex: 2 }, { yPercent: -25, scale: 0.88, rotation: -3, zIndex: 1 }][slot];
+  let bsOrder = [0, 1, 2], bsBusy = false;
+  const bsMark = () => bsOrder.forEach((ci, slot) => {
+    const el = bsEls[ci]; el.classList.toggle("front", slot === 0);
+    el.tabIndex = slot === 0 ? 0 : -1; el.setAttribute("aria-hidden", slot === 0 ? "false" : "true");
+    const cta = $("button.bs-cta", el); if (cta) cta.tabIndex = slot === 0 ? 0 : -1;
+  });
+  const bsPlace = (instant) => {
+    bsOrder.forEach((ci, slot) => {
+      const p = pose(slot), el = bsEls[ci];
+      if (hasGsap && !instant) gsap.to(el, { ...p, duration: 0.55, ease: "expo.out" });
+      else if (hasGsap) gsap.set(el, p);
+      else { el.style.zIndex = p.zIndex; el.style.transform = `translateY(${p.yPercent}%) scale(${p.scale}) rotate(${p.rotation}deg)`; }
+    });
+    bsMark();
+  };
+  // 最前面那张往下滑出，再叠回最后；其余两张往前补位
+  const bsCycle = () => {
+    if (bsBusy) return;
+    const f = bsEls[bsOrder[0]];
+    bsOrder.push(bsOrder.shift());
+    if (!hasGsap) { bsPlace(true); return; }
+    bsBusy = true;
+    gsap.timeline({ onComplete: () => { bsBusy = false; bsMark(); } })
+      .to(f, { yPercent: 62, rotation: -7, duration: 0.34, ease: "power2.in" })
+      .set(f, { zIndex: 0 })
+      .add(() => bsOrder.forEach((ci, slot) => { if (slot < 2) gsap.to(bsEls[ci], { ...pose(slot), duration: 0.55, ease: "expo.out" }); }), 0.1)
+      .to(f, { ...pose(2), zIndex: 0, duration: 0.6, ease: "expo.out" })
+      .set(f, { zIndex: 1 });
+  };
+  bsEls.forEach((el) => {
+    el.addEventListener("click", (e) => {
+      if (e.target.closest("button.bs-cta")) return;
+      if (bsOrder[0] === +el.dataset.i) bsCycle();
+      else { // 点露出的后面那张：转到它在最前
+        const steps = bsOrder.indexOf(+el.dataset.i);
+        bsCycle(); if (steps === 2) setTimeout(bsCycle, 1000);
+      }
+    });
+    el.addEventListener("keydown", (e) => { if ((e.key === "Enter" || e.key === " ") && e.target === el) { e.preventDefault(); bsCycle(); } });
+  });
+  const bsShow = (caseView, instant) => {
+    bsView.hidden = caseView; vcView.hidden = !caseView; bsBack.hidden = !caseView;
+    const shown = caseView ? vcView : bsView;
+    if (hasGsap && !instant) gsap.fromTo(shown, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out", clearProps: "transform,opacity" });
+    if (caseView) vcCh.go(0, true);
+  };
+  $$("button.bs-cta", bsCards).forEach((b) => b.addEventListener("click", (e) => { e.stopPropagation(); bsShow(true); }));
+  bsBack.addEventListener("click", () => bsShow(false));
+  const bsReset = () => { bsOrder = [0, 1, 2]; bsBusy = false; bsShow(false, true); bsPlace(true); };
+  bsReset();
+
   // 大图浏览
   const lb = $("#lb"), lbImg = $("#lbImg");
   let li = 0, lbFrom = null, lbSet = gallery;
@@ -451,7 +516,7 @@
     if (key === "art") artReset();
     if (key === "contact") contactIn();
     if (key === "comi") cmCh.go(0, true);
-    if (key === "brand") vcCh.go(0, true);
+    if (key === "brand") bsReset();
     setTimeout(() => $(".m-close", m).focus({ preventScroll: true }), 50);
   }
   function closeModal(instant) {

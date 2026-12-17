@@ -138,14 +138,24 @@
 <div class="modal" id="m-brand" role="dialog" aria-modal="true" aria-label="03 · Brand Cases · Vita Coco" hidden>
   <div class="m-scrim" data-close></div>
   <div class="m-panel fit">
-    <div class="m-bar"><span class="eyebrow">03 · Brand Cases · Vita Coco × 小椰子</span><button class="m-close" data-close>关闭 ✕</button></div>
+    <div class="m-bar"><span class="m-bar-l"><button class="m-back" id="bsBack" hidden>← 返回品牌卡片</button><span class="eyebrow">03 · Brand Cases · 国际消费品牌</span></span><button class="m-close" data-close>关闭 ✕</button></div>
     <div class="m-body chap vc" data-lenis-prevent>
+      <div class="bs-view" id="bsView">
+        <div class="bs-tx">
+          <div class="eyebrow">( 03 · Brand Cases )</div>
+          <h3>在捷成消费品，<br>同时服务<em>三个</em><br>国际饮品品牌。</h3>
+          <p class="bs-hint">点最前面的卡片，换下一张 ↓</p>
+        </div>
+        <div class="bs-stage"><div class="bs-cards" id="bsCards"></div></div>
+      </div>
+      <div class="vc-view" id="vcView" hidden>
       <div class="cm-stage" id="vcStage"></div>
       <nav class="cm-nav" aria-label="Vita Coco 章节">
         <span class="cm-count mono">01 / 06</span>
         <div class="cm-chips"></div>
         <div class="cm-arrows"><button class="cm-arr" aria-label="上一章">←</button><button class="cm-arr next" aria-label="下一章">下一章 →</button></div>
       </nav>
+      </div>
     </div>
   </div>
 </div>
