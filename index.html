@@ -90,14 +90,17 @@
 
 <div class="modal" id="m-comi" role="dialog" aria-modal="true" aria-label="02 · COMI" hidden>
   <div class="m-scrim" data-close></div>
-  <div class="m-panel">
-    <div class="m-bar"><span class="eyebrow">02 · COMI</span><button class="m-close" data-close>关闭 ✕</button></div>
-    <div class="m-body" data-lenis-prevent>
-<section class="desk">
+  <div class="m-panel fit">
+    <div class="m-bar"><span class="eyebrow">02 · COMI · AI 产品</span><button class="m-close" data-close>关闭 ✕</button></div>
+    <div class="m-body comi" data-lenis-prevent>
+      <div class="cm-stage" id="cmStage">
+        <section class="cm-ch cm-film on" data-ch="0">
+<div class="desk">
   <div class="desk-cap">
-    <div class="eyebrow">( AI 产品 · 品牌宣传片 )</div>
+    <div class="eyebrow">( AI 产品 · 2026 )</div>
     <h3>COMI</h3>
-    <p>换个模型，接着聊。一个让不同 AI 共享记忆的产品，和它的 23 秒宣传片。</p>
+    <p>逗号，意味着无限可能。一个拥有长期记忆、可以跨模型延续对话的 AI 陪伴产品，和它的 23 秒宣传片。</p>
+    <div class="cm-name"><b>COMI = Comma + I</b><span>AI 对话不是句号，而是逗号：每一次交流都保留一点上下文，让下一次理解从这里继续。</span></div>
     <button class="play-btn" id="playBtn"><span>▶</span> 点屏幕播放宣传片</button>
   </div>
   <div class="rig" id="rig">
@@ -120,7 +123,14 @@
     <div class="kb" aria-hidden="true"></div><div class="mouse" aria-hidden="true"></div>
     <div class="tabletop" aria-hidden="true"></div>
   </div>
-</section>
+</div>
+        </section>
+      </div>
+      <nav class="cm-nav" aria-label="COMI 章节">
+        <span class="cm-count mono" id="cmCount">01 / 07</span>
+        <div class="cm-chips" id="cmChips"></div>
+        <div class="cm-arrows"><button class="cm-arr" id="cmPrev" aria-label="上一章">←</button><button class="cm-arr next" id="cmNext" aria-label="下一章">下一章 →</button></div>
+      </nav>
     </div>
   </div>
 </div>

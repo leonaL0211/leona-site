@@ -136,6 +136,101 @@
     el.addEventListener("keydown", (e) => { if ((e.key === "Enter" || e.key === " ") && e.target === el) { e.preventDefault(); openAcc(el); } });
   });
 
+  /* ---------- 02 COMI：七个章节，底部导航点过去，不滚动 ---------- */
+  const C = S.comi;
+  const badge = { done: ["已实现", "b-done"], designed: ["已设计", "b-des"], explore: ["探索中", "b-exp"] };
+  const bdg = (s) => `<span class="cm-b ${badge[s][1]}">${badge[s][0]}</span>`;
+  const cmHead = (no, k, h) => `<div class="cm-head"><div class="eyebrow">( ${no} · ${esc(k)} )</div><h3>${h}</h3></div>`;
+  const W = C.why, M = C.memory, U = C.ui;
+  const chapterHTML = [
+    // 01 问题
+    `<section class="cm-ch cm-why" data-ch="1">
+      ${cmHead("01", "为什么做 COMI", `${esc(W.title[0])}<br>${esc(W.title[1])}<em>${esc(W.title[2])}</em>${esc(W.title[3])}`)}
+      <div class="cm-cards three">${W.cards.map((c, i) => `<div class="cm-card"><span class="mono">0${i + 1}</span><b>${esc(c.k)}</b><p>${esc(c.t)}</p></div>`).join("")}</div>
+      <p class="cm-quote">${esc(W.principle)}</p>
+    </section>`,
+    // 02 能力
+    `<section class="cm-ch cm-feat" data-ch="2">
+      ${cmHead("02", "核心功能", `三项已实现能力，<br><em>一个探索方向。</em>`)}
+      <div class="cm-cards four">${C.features.map((f, i) => `<div class="cm-card${f.s === "explore" ? " ghost" : ""}">
+        <div class="cm-row"><span class="mono">0${i + 1}</span>${bdg(f.s)}</div><b>${esc(f.t)}</b><p>${esc(f.d)}</p><div class="cm-eg">${esc(f.eg)}</div></div>`).join("")}</div>
+    </section>`,
+    // 03 记忆
+    `<section class="cm-ch cm-mem" data-ch="3">
+      ${cmHead("03", "已实现 · 记忆如何形成", `不只保存对话，<br>而是判断<em>什么值得被记住。</em>`)}
+      <ol class="cm-flow">${M.steps.map((s, i) => `<li${i >= 4 ? ' class="hot"' : ""}><span class="mono">0${i + 1}</span>${esc(s)}</li>`).join("")}</ol>
+      <div class="cm-cards three">${M.actions.map((a) => `<div class="cm-card act"><b>${esc(a.k)}</b><p>${esc(a.t)}</p></div>`).join("")}</div>
+      <p class="cm-note">${esc(M.note)}</p>
+    </section>`,
+    // 04 界面
+    `<section class="cm-ch cm-ui" data-ch="4">
+      <div class="cm-ui-tx">
+        ${cmHead("04", "产品界面", `COMI 的样子`)}
+        <p class="cm-lead">${esc(U.line)}</p>
+        <div class="cm-theme" role="group" aria-label="切换主题"><button class="on" data-theme="light">浅色</button><button data-theme="dark">深色</button></div>
+        <div class="cm-rename"><b>从“Memory”到“关于你”</b><p>${esc(U.rename)}</p></div>
+      </div>
+      <div class="cm-phones">${U.screens.map((s) => `<figure class="cm-phone"><div class="scr"><img src="media/comi/ui-${s.k}-light.webp" data-k="${s.k}" alt="COMI ${esc(s.cap)}" loading="lazy"></div><figcaption>${esc(s.cap)}</figcaption></figure>`).join("")}</div>
+    </section>`,
+    // 05 决策
+    `<section class="cm-ch cm-dec" data-ch="5">
+      ${cmHead("05", "产品决策日志", `三个决策，<br><em>都是减法。</em>`)}
+      <div class="cm-cards three">${C.decisions.map((d, i) => `<div class="cm-card">
+        <div class="cm-row"><span class="mono">决策 0${i + 1}</span><span class="cm-b b-done">${esc(d.k)}</span></div><b>${esc(d.t)}</b><p>${esc(d.d)}</p>
+        <div class="cm-ft"><span><i>原来</i>${esc(d.from)}</span><span><i>现在</i>${esc(d.to)}</span></div></div>`).join("")}</div>
+      <p class="cm-quote">${esc(C.principle)}</p>
+    </section>`,
+    // 06 验证
+    `<section class="cm-ch cm-val" data-ch="6">
+      ${cmHead("06", "外部信号与用户验证", `构建 → 测试 →<br><em>学习 → 迭代</em>`)}
+      <ul class="cm-sig">${C.signals.map((s) => `<li><b class="mono">${esc(s.big)}</b><span>${esc(s.t)}</span></li>`).join("")}</ul>
+      <ol class="cm-learn">${C.learn.map((l, i) => `<li><span class="mono">洞察 0${i + 1}</span><b>${esc(l.t)}</b><p>${esc(l.d)}</p></li>`).join("")}</ol>
+      <p class="cm-quote">${esc(C.insight)}</p>
+      <div class="cm-end"><div class="cm-stack"><span class="eyebrow">一个人 × 一套 AI 工具链</span>${C.stack.map((t) => `<i>${esc(t)}</i>`).join("")}</div>
+        <a class="cm-more" href="${esc(C.site)}" target="_blank" rel="noopener">完整产品作品集 ↗</a></div>
+    </section>`,
+  ].join("");
+  $("#cmStage").insertAdjacentHTML("beforeend", chapterHTML);
+  const cmChs = $$(".cm-ch"), cmN = cmChs.length;
+  $("#cmChips").innerHTML = C.chapters.map((c, i) => `<button data-go="${i}"${i === 0 ? ' class="on"' : ""}><span class="mono">0${i + 1}</span>${esc(c)}</button>`).join("");
+  const cmChips = $$("#cmChips button");
+  let cm = 0;
+  const cmGo = (i, instant) => {
+    i = Math.max(0, Math.min(cmN - 1, i));
+    const from = cm; cm = i;
+    cmChs.forEach((el, k) => { el.classList.toggle("on", k === i); el.hidden = k !== i; });
+    cmChips.forEach((b, k) => b.classList.toggle("on", k === i));
+    $("#cmCount").textContent = `${String(i + 1).padStart(2, "0")} / ${String(cmN).padStart(2, "0")}`;
+    $("#cmPrev").disabled = i === 0;
+    const nx = $("#cmNext"); nx.disabled = i === cmN - 1; nx.textContent = i === cmN - 1 ? "完" : `${C.chapters[i + 1]} →`;
+    const mini = $("#mini");
+    if (i === 0) mini.play().catch(() => {}); else mini.pause();
+    const el = cmChs[i]; el.scrollTop = 0;
+    if (hasGsap && !instant && from !== i) {
+      const dir = i > from ? 1 : -1;
+      gsap.fromTo(el, { opacity: 0, x: 40 * dir }, { opacity: 1, x: 0, duration: 0.55, ease: "expo.out", clearProps: "transform" });
+      gsap.fromTo(el.querySelectorAll(".cm-card,.cm-flow li,.cm-phone,.cm-sig li,.cm-learn li"), { opacity: 0, y: 18 },
+        { opacity: 1, y: 0, duration: 0.6, ease: "expo.out", stagger: 0.05, delay: 0.08, clearProps: "transform" });
+    }
+  };
+  cmChips.forEach((b) => b.addEventListener("click", () => cmGo(+b.dataset.go)));
+  $("#cmPrev").addEventListener("click", () => cmGo(cm - 1));
+  $("#cmNext").addEventListener("click", () => cmGo(cm + 1));
+  // 浅色 / 深色界面切换
+  $$(".cm-theme button").forEach((b) => b.addEventListener("click", () => {
+    const t = b.dataset.theme;
+    $$(".cm-theme button").forEach((x) => x.classList.toggle("on", x === b));
+    $(".cm-ui").classList.toggle("dark", t === "dark");
+    $$(".cm-phone img").forEach((im) => (im.src = `media/comi/ui-${im.dataset.k}-${t}.webp`));
+  }));
+  // 键盘 ← → 翻章（只在 COMI 浮窗打开、没有全屏放映时）
+  addEventListener("keydown", (e) => {
+    if ($("#m-comi").hidden || $("#theater").classList.contains("on")) return;
+    if (e.key === "ArrowRight") { e.preventDefault(); cmGo(cm + 1); }
+    else if (e.key === "ArrowLeft") { e.preventDefault(); cmGo(cm - 1); }
+  });
+  cmGo(0, true);
+
   // 大图浏览
   const lb = $("#lb"), lbImg = $("#lbImg");
   let li = 0, lbFrom = null;
@@ -229,7 +324,7 @@
       gsap.fromTo(panel, { scale: 0.35, opacity: 0, rotation: -4 }, { scale: 1, opacity: 1, rotation: 0, duration: 0.7, ease: "expo.out" });
     }
     if (key === "art") artReset();
-    if (key === "comi") $("#mini").play().catch(() => {});
+    if (key === "comi") cmGo(0, true);
     if (key === "brand" && hasGsap) countUp();
     setTimeout(() => $(".m-close", m).focus({ preventScroll: true }), 50);
   }
