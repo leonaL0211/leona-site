@@ -49,7 +49,109 @@
     </section>`;
   const byId = (id) => S.projects.find((p) => p.id === id);
   $("#brandCases").innerHTML = ["vitacoco", "perrier"].map(byId).filter(Boolean).map(caseHTML).join("");
-  $("#artCases").innerHTML = ["parrots", "illustration"].map(byId).filter(Boolean).map(caseHTML).join("");
+
+  /* ---------- 04 插画：三个入口 + 三只鹦鹉手风琴轮播 ---------- */
+  const AR = S.art, P = AR.parrots, isTouch = !matchMedia("(hover:hover)").matches;
+  $("#artNav").innerHTML = AR.entries.map((e, i) => `
+    <button class="art-tab${i === 0 ? " on" : ""}" role="tab" aria-selected="${i === 0}" aria-controls="ap-${e.id}" data-tab="${e.id}">
+      <span class="at-no mono">${e.no}</span>
+      <span class="at-tx"><span class="at-kind">${esc(e.kind)}${e.ready ? "" : '<i class="at-wip">整理中</i>'}</span>
+        <b class="at-tt">${esc(e.title)}</b><span class="at-en">${esc(e.en)}</span></span>
+      ${e.thumb ? `<img class="at-th" src="${esc(e.thumb)}" alt="" loading="lazy">` : `<span class="at-th at-ph" aria-hidden="true">${e.no}</span>`}
+    </button>`).join("");
+
+  let gi = 0; const gallery = []; // 所有作品按顺序编号，给大图浏览用
+  const accHTML = P.series.map((s, si) => `
+    <div class="acc-it${si === 0 ? " on" : ""}" data-si="${si}" tabindex="0" role="button" aria-expanded="${si === 0}" aria-label="${esc(s.en + " " + s.zh)}">
+      <img class="acc-bg" src="${esc(s.images[0].src)}" alt="" loading="lazy">
+      <div class="acc-lab"><span class="mono">${String(si + 1).padStart(2, "0")}</span><b>${esc(s.en)}</b><span class="zh">${esc(s.zh)}</span></div>
+      <div class="acc-open">
+        <div class="acc-imgs">${s.images.map((im) => { gallery.push(im); return `
+          <button class="acc-img" data-gi="${gi++}" aria-label="放大查看 ${esc(im.cap)}"><img src="${esc(im.src)}" alt="${esc(im.cap)}" loading="lazy"></button>`; }).join("")}</div>
+        <div class="acc-cap"><span class="mono">${String(si + 1).padStart(2, "0")} / ${String(P.series.length).padStart(2, "0")}</span>
+          <b>${esc(s.en)} · ${esc(s.zh)}</b><span>${esc(s.desc)}</span></div>
+      </div>
+    </div>`).join("");
+
+  const wipHTML = (id, d) => `
+    <div class="ap-intro"><div class="eyebrow">( ${esc(AR.entries.find((e) => e.id === id).no)} · ${esc(AR.entries.find((e) => e.id === id).kind)} )</div>
+      <div><h3>${esc(d.title)}</h3><p class="ln">${esc(d.line)}</p>
+      ${d.facts.length ? `<div class="tags">${d.facts.map((f) => `<span>${esc(f)}</span>`).join("")}</div>` : ""}</div></div>
+    <div class="ap-wip ph">作品图整理中</div>`;
+
+  $("#artPanels").innerHTML = `
+    <div class="art-panel on" id="ap-parrots" role="tabpanel">
+      <div class="ap-intro"><div class="eyebrow">( 01 · 原创 IP · ${esc(P.year)} )</div>
+        <div><h3>${esc(P.title[0])}<br><em>${esc(P.title[1])}</em></h3><div class="ap-en">${esc(P.en)}</div><p class="ln">${esc(P.line)}</p></div></div>
+      <ul class="ap-facts">${P.facts.map((f) => `<li><b>${esc(f.big)}</b><span>${esc(f.text)}</span></li>`).join("")}</ul>
+      <div class="acc-hint eyebrow"><span>( Works · 作品 )</span><span>${isTouch ? "点一条展开 · 点图放大" : "光标移上去展开 · 点图放大"}</span></div>
+      <div class="acc" id="acc">${accHTML}</div>
+    </div>
+    <div class="art-panel" id="ap-books" role="tabpanel" hidden>${wipHTML("books", AR.books)}</div>
+    <div class="art-panel" id="ap-chinadaily" role="tabpanel" hidden>${wipHTML("chinadaily", AR.chinadaily)}</div>`;
+
+  // 入口切换
+  $$(".art-tab").forEach((b) => b.addEventListener("click", () => {
+    const id = b.dataset.tab, pane = $("#ap-" + id);
+    if (!pane.hidden) return;
+    $$(".art-tab").forEach((x) => { x.classList.toggle("on", x === b); x.setAttribute("aria-selected", x === b); });
+    $$(".art-panel").forEach((p) => { p.hidden = p !== pane; p.classList.toggle("on", p === pane); });
+    if (hasGsap) gsap.fromTo(pane, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.55, ease: "expo.out" });
+  }));
+
+  // 手风琴：桌面光标移上去展开，触屏点一下展开
+  const accItems = $$(".acc-it");
+  const openAcc = (el) => {
+    if (el.classList.contains("on")) return;
+    accItems.forEach((x) => { const on = x === el; x.classList.toggle("on", on); x.setAttribute("aria-expanded", on); });
+  };
+  accItems.forEach((el) => {
+    if (!isTouch) el.addEventListener("mouseenter", () => openAcc(el));
+    el.addEventListener("click", (e) => { if (!el.classList.contains("on")) { e.preventDefault(); e.stopPropagation(); openAcc(el); } });
+    el.addEventListener("keydown", (e) => { if ((e.key === "Enter" || e.key === " ") && e.target === el) { e.preventDefault(); openAcc(el); } });
+  });
+
+  // 大图浏览
+  const lb = $("#lb"), lbImg = $("#lbImg");
+  let li = 0, lbFrom = null;
+  const showLb = (i) => {
+    li = (i + gallery.length) % gallery.length;
+    const g = gallery[li];
+    lbImg.src = g.src; lbImg.alt = g.cap;
+    $("#lbCap").textContent = g.cap;
+    $("#lbNo").textContent = `${String(li + 1).padStart(2, "0")} / ${gallery.length}`;
+    if (hasGsap) gsap.fromTo(lbImg, { opacity: 0, scale: 0.97 }, { opacity: 1, scale: 1, duration: 0.4, ease: "expo.out" });
+  };
+  const openLb = (i, from) => {
+    lbFrom = from; lb.classList.add("on"); lb.setAttribute("aria-hidden", "false"); showLb(i);
+    if (hasGsap) gsap.fromTo(".lb-bg", { opacity: 0 }, { opacity: 1, duration: 0.3 });
+    setTimeout(() => $(".lb-close").focus({ preventScroll: true }), 30);
+  };
+  const closeLb = () => {
+    if (!lb.classList.contains("on")) return;
+    lb.classList.remove("on"); lb.setAttribute("aria-hidden", "true");
+    if (lbFrom) lbFrom.focus({ preventScroll: true });
+  };
+  $$(".acc-img").forEach((b) => b.addEventListener("click", (e) => {
+    if (!b.closest(".acc-it").classList.contains("on")) return;
+    e.stopPropagation(); openLb(+b.dataset.gi, b);
+  }));
+  $("#lbPrev").addEventListener("click", () => showLb(li - 1));
+  $("#lbNext").addEventListener("click", () => showLb(li + 1));
+  $$("[data-lb-close]").forEach((b) => b.addEventListener("click", closeLb));
+  // 捕获阶段处理，避免 Esc 同时把底下的浮窗也关掉
+  addEventListener("keydown", (e) => {
+    if (!lb.classList.contains("on")) return;
+    if (e.key === "Escape") { e.stopImmediatePropagation(); closeLb(); }
+    else if (e.key === "ArrowLeft") { e.preventDefault(); showLb(li - 1); }
+    else if (e.key === "ArrowRight") { e.preventDefault(); showLb(li + 1); }
+  }, true);
+  let tx = null;
+  lb.addEventListener("touchstart", (e) => { tx = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener("touchend", (e) => {
+    if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; tx = null;
+    if (Math.abs(dx) > 50) showLb(li + (dx < 0 ? 1 : -1));
+  });
 
   $("#stats").innerHTML = S.stats.map((s, i) => `
     <div class="stat"><div class="v mono"><span data-i="${i}">${fmt(s.value, s.decimals)}</span><small>${esc(s.suffix)}</small></div>
@@ -107,7 +209,7 @@
   }
   function closeModal(instant) {
     const m = current; if (!m) return;
-    current = null;
+    current = null; closeLb();
     $("#mini").pause();
     const done = () => {
       m.hidden = true;

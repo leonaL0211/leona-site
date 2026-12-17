@@ -122,6 +122,84 @@ window.SITE = {
   ],
 
   /* ----------------------------------------------------------
+     04 插画浮窗：顶部三个入口 + 各自的内容
+     ready: false 的入口会显示"整理中"，素材到了改成 true 并补内容
+     ---------------------------------------------------------- */
+  art: {
+    entries: [
+      { id: "parrots", no: "01", kind: "原创 IP", title: "三只鹦鹉把生活烘焙成诗", en: "Life Poetry of Three Parrots",
+        thumb: "media/parrots/poem-2.webp", ready: true },
+      { id: "books", no: "02", kind: "出版绘本", title: "《超级游戏力》系列", en: "Picture Books",
+        thumb: null, ready: false },
+      { id: "chinadaily", no: "03", kind: "特约插画", title: "中国日报特约插画", en: "China Daily",
+        thumb: null, ready: false },
+    ],
+
+    parrots: {
+      year: "2025—",
+      title: ["三只鹦鹉", "把生活烘焙成诗"],
+      en: "Life Poetry of Three Parrots · Illustrated Short Poems",
+      line: "牡丹鹦鹉绿豆、虎皮鹦鹉汤圆、玄凤鹦鹉茉莉，三只性格各异的鸟，把日常里的小事画成一首首短诗。",
+      facts: [
+        { big: "5,000+", text: "粉丝 · 小红书 + 抖音" },
+        { big: "6 万+", text: "累计赞藏" },
+        { big: "BIBF", text: "烘焙主题包装入围 2026 国际插画比赛包装赛道长名单" },
+        { big: "出版", text: "图书筹备中" },
+      ],
+      // 手风琴轮播：每一条是一个系列，展开后显示该系列的全部作品，点图放大
+      series: [
+        { en: "Characters", zh: "角色档案", desc: "三只鸟的身份卡：名字、星座、MBTI 和爱好，先把性格立住。",
+          images: [
+            { src: "media/parrots/id-lvdou.webp", cap: "绿豆 · 牡丹鹦鹉" },
+            { src: "media/parrots/id-tangyuan.webp", cap: "汤圆 · 虎皮鹦鹉" },
+            { src: "media/parrots/id-moli.webp", cap: "茉莉 · 玄凤鹦鹉" },
+          ] },
+        { en: "At Home", zh: "宅家小像", desc: "三只鸟各自的宅家时刻，一只一张小像。",
+          images: [
+            { src: "media/parrots/home-1.webp", cap: "绿豆的宅家时刻" },
+            { src: "media/parrots/home-2.webp", cap: "汤圆的宅家时刻" },
+            { src: "media/parrots/home-3.webp", cap: "茉莉的宅家时刻" },
+          ] },
+        { en: "Rooms", zh: "生活小屋", desc: "浴室、厨房、卧室，三只鸟一起过日子的房间。",
+          images: [
+            { src: "media/parrots/room-bath.webp", cap: "浴室" },
+            { src: "media/parrots/room-kitchen.webp", cap: "厨房" },
+            { src: "media/parrots/room-bed.webp", cap: "卧室" },
+          ] },
+        { en: "Life Poetry", zh: "生活诗", desc: "椭圆画框里的三首小诗：合奏、雨天、相伴。",
+          images: [
+            { src: "media/parrots/poem-1.webp", cap: "合奏" },
+            { src: "media/parrots/poem-2.webp", cap: "雨天" },
+            { src: "media/parrots/poem-3.webp", cap: "相伴" },
+          ] },
+        { en: "Nights", zh: "夜晚", desc: "被窝帐篷、楼梯下的夜晚、周末电影夜。",
+          images: [
+            { src: "media/parrots/night-1.webp", cap: "被窝帐篷" },
+            { src: "media/parrots/night-2.webp", cap: "楼梯下的夜晚" },
+            { src: "media/parrots/night-3.webp", cap: "电影夜" },
+          ] },
+        { en: "Parfum", zh: "香氛概念", desc: "给三只鸟各配一款香水：一只鸟 × 一种花，写成三张香水标签。",
+          images: [
+            { src: "media/parrots/parfum-1.webp", cap: "N°1 Bloom Loud · 把夜晚活成节日 · 绿豆 × 郁金香" },
+            { src: "media/parrots/parfum-2.webp", cap: "N°2 Whisper in Petals · 把秘密说给铃兰听 · 汤圆 × 铃兰" },
+            { src: "media/parrots/parfum-3.webp", cap: "N°3 Hold the Light · 把日常活成仪式 · 茉莉 × 百合" },
+          ] },
+      ],
+    },
+
+    books: {
+      title: "《超级游戏力》系列绘本",
+      line: "与导师联合主创《浴室里的奇妙舞会》《天线超人漫游记》。导师负责故事和排版，我负责角色设计、分镜和插画。",
+      facts: ["安徽少年儿童出版社", "海外版权由美国圣智集团购买", "输出新加坡"],
+    },
+    chinadaily: {
+      title: "中国日报特约插画",
+      line: "药食同源系列插画。",
+      facts: [],
+    },
+  },
+
+  /* ----------------------------------------------------------
      面试演示模式（present.html）页序
      type: cover | statement | story | video | stats | case | grid | end
      ---------------------------------------------------------- */

@@ -140,7 +140,14 @@
   <div class="m-panel">
     <div class="m-bar"><span class="eyebrow">04 · Illustration · 插画、出版与原创 IP</span><button class="m-close" data-close>关闭 ✕</button></div>
     <div class="m-body">
-<div id="artCases"></div>
+<section class="art">
+  <div class="art-head">
+    <div class="eyebrow">( Illustration · 插画 · 出版 · 原创 IP )</div>
+    <h2>画画这件事，<br>我做成了<em>三条线。</em></h2>
+  </div>
+  <nav class="art-nav" id="artNav" role="tablist" aria-label="插画板块"></nav>
+  <div id="artPanels"></div>
+</section>
     </div>
   </div>
 </div>
@@ -169,6 +176,13 @@
   <div class="th-bg"></div>
   <div class="th-box" id="thBox"><video id="big" playsinline webkit-playsinline controls preload="metadata" poster="media/comi-film-poster.jpg" src="media/comi-film.mp4"></video></div>
   <button class="th-close" id="thClose" aria-label="关闭">关闭 ✕</button>
+</div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="作品大图" aria-hidden="true">
+  <div class="lb-bg" data-lb-close></div>
+  <figure class="lb-fig"><img id="lbImg" alt=""><figcaption><span id="lbCap"></span><span class="mono" id="lbNo"></span></figcaption></figure>
+  <button class="lb-nav prev" id="lbPrev" aria-label="上一张">←</button>
+  <button class="lb-nav next" id="lbNext" aria-label="下一张">→</button>
+  <button class="lb-close" data-lb-close aria-label="关闭">关闭 ✕</button>
 </div>
 <footer class="foot"><span>© 2026 Leona Liu</span><a href="#top">Back to top ↑</a></footer>
 
