@@ -210,6 +210,7 @@ window.SITE = {
     },
     {
       type: "proposal",
+      hidden: true, // 2026.12.17 Leon：暂停制作，不纳入主线，保留结构
       kicker: "06 · 概念提案",
       title: "ProArt · 静默工坊",
       subtitle: "算力退场，灵感留白。 Power in Silence. Space for Craft.",

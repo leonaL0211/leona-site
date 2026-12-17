@@ -44,7 +44,9 @@
   // 触屏设备（iPad / 手机）换成 720p 轻量版视频
   if (matchMedia("(pointer: coarse)").matches) S.slides.forEach((s) => { if (s.src) s.src = s.src.replace("comi-film.mp4", "comi-film-720.mp4"); });
   const deck = document.getElementById("deck");
-  deck.innerHTML = S.slides.map((s) => (R[s.type] || R.statement)(s)).join("");
+  // hidden: true 的页面暂不显示（保留结构，改回 false 即恢复）
+  const SL = S.slides.filter((s) => !s.hidden);
+  deck.innerHTML = SL.map((s) => (R[s.type] || R.statement)(s)).join("");
   const slides = [...deck.children];
   const num = document.getElementById("num"), prog = document.getElementById("prog");
   const notes = document.getElementById("notes"), notesText = document.getElementById("notesText");
@@ -59,7 +61,7 @@
     document.body.classList.toggle("on-dark", el.classList.contains("dark") || el.classList.contains("s-video"));
     num.textContent = String(i + 1).padStart(2, "0") + " / " + String(slides.length).padStart(2, "0");
     prog.style.width = ((i + 1) / slides.length) * 100 + "%";
-    notesText.textContent = S.slides[i].notes || "（这一页没有讲稿）";
+    notesText.textContent = SL[i].notes || "（这一页没有讲稿）";
     const v = el.querySelector("video"); if (v) { v.currentTime = 0; v.play().then(() => el.classList.add("playing")).catch(() => {}); }
     if (el.hasAttribute("data-stats")) countUp(el);
     history.replaceState(null, "", "#" + (i + 1));
