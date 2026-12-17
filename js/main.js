@@ -265,6 +265,10 @@
     bcCopyTx.textContent = ok ? "已复制 ✓" : S.email;
     setTimeout(() => (bcCopyTx.textContent = "复制邮箱"), 2200);
   });
+  // WeChat 二维码：鼠标悬停 / 键盘聚焦显示（CSS），触屏点一下开关
+  const wx = $("#bcWx"), wxBtn = wx.querySelector("button");
+  wxBtn.addEventListener("click", (e) => { e.stopPropagation(); const o = wx.classList.toggle("open"); wxBtn.setAttribute("aria-expanded", o); });
+  document.addEventListener("click", (e) => { if (!wx.contains(e.target)) { wx.classList.remove("open"); wxBtn.setAttribute("aria-expanded", "false"); } });
   // vCard：只放邮箱和网站，不放手机号
   $("#bcSave").addEventListener("click", () => {
     const v = ["BEGIN:VCARD", "VERSION:3.0", "N:Liu;Leona;;;", `FN:${S.name}（${S.nameZh}）`, `TITLE:${S.role}`,
@@ -278,7 +282,7 @@
   });
   // 打开浮窗时：名片从信封里抽出来
   const contactIn = () => {
-    bcCard.classList.remove("flipped"); $(".bc-stage").classList.remove("taken");
+    bcCard.classList.remove("flipped"); $(".bc-stage").classList.remove("taken"); wx.classList.remove("open");
     if (!hasGsap) return;
     gsap.fromTo(bcCard, { y: 120, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, ease: "expo.out", delay: 0.15, clearProps: "transform,opacity" });
     gsap.fromTo(".bc-env", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "expo.out", clearProps: "transform,opacity" });
