@@ -31,24 +31,6 @@
   $("#pfSkills").innerHTML = lis(A.skills); $("#pfTools").innerHTML = lis(A.tools);
 
   /* ---------- 03 / 04 项目区块 ---------- */
-  const caseHTML = (p) => `
-    <section class="case">
-      <div class="top">
-        <div class="eyebrow">( ${esc(p.year)} )</div>
-        <div>
-          <h3>${esc(p.title)}</h3>
-          <p class="ln">${esc(p.line)}</p>
-          <div class="tags">${p.tags.map((t) => `<span>${esc(t)}</span>`).join("")}</div>
-        </div>
-      </div>
-      <div class="media">
-        ${media(p.cover, p.title + " · 主图")}
-        <div style="display:grid;gap:16px">${media(null, "细节图 1")}${media(null, "细节图 2")}</div>
-      </div>
-    </section>`;
-  const byId = (id) => S.projects.find((p) => p.id === id);
-  $("#brandCases").innerHTML = ["vitacoco", "perrier"].map(byId).filter(Boolean).map(caseHTML).join("");
-
   /* ---------- 04 插画：入口吊牌 → 介绍 → 作品，全程点击，不滚动 ---------- */
   const AR = S.art, P = AR.parrots, isTouch = !matchMedia("(hover:hover)").matches;
   const pillImg = (e) => e.thumb ? `<span class="pill-img"><img src="${esc(e.thumb)}" alt="" loading="lazy"></span>`
@@ -135,6 +117,41 @@
     el.addEventListener("keydown", (e) => { if ((e.key === "Enter" || e.key === " ") && e.target === el) { e.preventDefault(); openAcc(el); } });
   });
 
+  /* ---------- 章节翻页（COMI 与 Brand Cases 共用）：底部导航 + ← → 键，一页一屏 ---------- */
+  const makeChapters = (root, labels, onGo) => {
+    const chs = $$(".cm-ch", root), n = chs.length, chipsEl = $(".cm-chips", root);
+    chipsEl.innerHTML = labels.map((c, i) => `<button data-go="${i}"${i === 0 ? ' class="on"' : ""}><span class="mono">0${i + 1}</span>${esc(c)}</button>`).join("");
+    const chips = $$("button", chipsEl), prev = $(".cm-arr:not(.next)", root), next = $(".cm-arr.next", root), cnt = $(".cm-count", root);
+    let cur = 0;
+    const go = (i, instant) => {
+      i = Math.max(0, Math.min(n - 1, i));
+      const from = cur; cur = i;
+      chs.forEach((el, k) => { el.classList.toggle("on", k === i); el.hidden = k !== i; });
+      chips.forEach((b, k) => b.classList.toggle("on", k === i));
+      cnt.textContent = `${String(i + 1).padStart(2, "0")} / ${String(n).padStart(2, "0")}`;
+      prev.disabled = i === 0;
+      next.disabled = i === n - 1; next.textContent = i === n - 1 ? "完" : `${labels[i + 1]} →`;
+      const el = chs[i]; el.scrollTop = 0;
+      if (hasGsap && !instant && from !== i) {
+        const dir = i > from ? 1 : -1;
+        gsap.fromTo(el, { opacity: 0, x: 40 * dir }, { opacity: 1, x: 0, duration: 0.55, ease: "expo.out", clearProps: "transform" });
+        gsap.fromTo(el.querySelectorAll(".cm-card,.cm-flow li,.cm-phone,.cm-sig li,.cm-state,.cm-evi,.vc-a,.vc-emo figure,.vc-series figure,.vc-stk figure,.vc-flow li,.vc-acct,.vc-steps li"), { opacity: 0, y: 18 },
+          { opacity: 1, y: 0, duration: 0.6, ease: "expo.out", stagger: 0.04, delay: 0.08, clearProps: "transform" });
+      }
+      if (onGo) onGo(i, el, instant);
+    };
+    chips.forEach((b) => b.addEventListener("click", () => go(+b.dataset.go)));
+    prev.addEventListener("click", () => go(cur - 1));
+    next.addEventListener("click", () => go(cur + 1));
+    addEventListener("keydown", (e) => {
+      if (root.hidden || $("#theater").classList.contains("on") || $("#lb").classList.contains("on")) return;
+      if (e.key === "ArrowRight") { e.preventDefault(); go(cur + 1); }
+      else if (e.key === "ArrowLeft") { e.preventDefault(); go(cur - 1); }
+    });
+    go(0, true);
+    return { go };
+  };
+
   /* ---------- 02 COMI：八个章节，底部导航点过去，不滚动 ---------- */
   const C = S.comi;
   const badge = { done: ["已实现", "b-done"], designed: ["已设计", "b-des"], explore: ["探索中", "b-exp"] };
@@ -200,31 +217,7 @@
     </section>`,
   ].join("");
   $("#cmStage").insertAdjacentHTML("beforeend", chapterHTML);
-  const cmChs = $$(".cm-ch"), cmN = cmChs.length;
-  $("#cmChips").innerHTML = C.chapters.map((c, i) => `<button data-go="${i}"${i === 0 ? ' class="on"' : ""}><span class="mono">0${i + 1}</span>${esc(c)}</button>`).join("");
-  const cmChips = $$("#cmChips button");
-  let cm = 0;
-  const cmGo = (i, instant) => {
-    i = Math.max(0, Math.min(cmN - 1, i));
-    const from = cm; cm = i;
-    cmChs.forEach((el, k) => { el.classList.toggle("on", k === i); el.hidden = k !== i; });
-    cmChips.forEach((b, k) => b.classList.toggle("on", k === i));
-    $("#cmCount").textContent = `${String(i + 1).padStart(2, "0")} / ${String(cmN).padStart(2, "0")}`;
-    $("#cmPrev").disabled = i === 0;
-    const nx = $("#cmNext"); nx.disabled = i === cmN - 1; nx.textContent = i === cmN - 1 ? "完" : `${C.chapters[i + 1]} →`;
-    const mini = $("#mini");
-    if (i === 0) mini.play().catch(() => {}); else mini.pause();
-    const el = cmChs[i]; el.scrollTop = 0;
-    if (hasGsap && !instant && from !== i) {
-      const dir = i > from ? 1 : -1;
-      gsap.fromTo(el, { opacity: 0, x: 40 * dir }, { opacity: 1, x: 0, duration: 0.55, ease: "expo.out", clearProps: "transform" });
-      gsap.fromTo(el.querySelectorAll(".cm-card,.cm-flow li,.cm-phone,.cm-sig li,.cm-state,.cm-evi"), { opacity: 0, y: 18 },
-        { opacity: 1, y: 0, duration: 0.6, ease: "expo.out", stagger: 0.05, delay: 0.08, clearProps: "transform" });
-    }
-  };
-  cmChips.forEach((b) => b.addEventListener("click", () => cmGo(+b.dataset.go)));
-  $("#cmPrev").addEventListener("click", () => cmGo(cm - 1));
-  $("#cmNext").addEventListener("click", () => cmGo(cm + 1));
+  const cmCh = makeChapters($("#m-comi"), C.chapters, (i) => { const mini = $("#mini"); if (i === 0) mini.play().catch(() => {}); else mini.pause(); });
   // 浅色 / 深色界面切换
   $$(".cm-theme button").forEach((b) => b.addEventListener("click", () => {
     const t = b.dataset.theme;
@@ -232,13 +225,6 @@
     $(".cm-ui").classList.toggle("dark", t === "dark");
     $$(".cm-phone img").forEach((im) => (im.src = `media/comi/ui-${im.dataset.k}-${t}.webp`));
   }));
-  // 键盘 ← → 翻章（只在 COMI 浮窗打开、没有全屏放映、没有看大图时）
-  addEventListener("keydown", (e) => {
-    if ($("#m-comi").hidden || $("#theater").classList.contains("on") || $("#lb").classList.contains("on")) return;
-    if (e.key === "ArrowRight") { e.preventDefault(); cmGo(cm + 1); }
-    else if (e.key === "ArrowLeft") { e.preventDefault(); cmGo(cm - 1); }
-  });
-  cmGo(0, true);
 
   /* ---------- 05 名片：翻面 · 复制邮箱 · 存进通讯录 ---------- */
   const bcCard = $("#bcCard");
@@ -288,6 +274,89 @@
     gsap.fromTo(".bc-env", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "expo.out", clearProps: "transform,opacity" });
   };
 
+  /* ---------- 03 Brand Cases · Vita Coco：六个章节 ---------- */
+  const V = S.vitacoco, VO = V.overview, VS = V.system, VH = V.hit, VC = V.collab;
+  const ci = (n) => `media/coco/${n}.webp`;
+  const zoomBtn = (set, i, img, alt, cls = "") => `<button class="vc-zoom ${cls}" data-zset="${set}" data-zi="${i}" aria-label="放大查看：${esc(alt)}"><img src="${ci(img)}" alt="${esc(alt)}" loading="lazy"></button>`;
+  const vcSets = {
+    emo: V.ip.emo.map((e) => ({ src: ci(e.img), cap: `小椰子 · ${e.cap}` })),
+    sys: [...VS.series.map((s) => ({ src: ci(s.img), cap: `职场人格测试 · ${s.k}` })), ...VS.stickers.map((s) => ({ src: ci(s.img), cap: `表情包 · ${s.k}` }))],
+    vid: [{ src: ci(VH.img), cap: "小号爆款笔记 · 同事请假 × 电脑密码" }, ...V.accounts[1].videos.map((v) => ({ src: ci(v), cap: "小号笔记 · 小椰子出镜" }))],
+    cr: VC.cases.map((c) => ({ src: ci(c.img), cap: `创作者视角 · ${c.k}` })),
+  };
+  $("#vcStage").innerHTML = [
+    // 01 概览
+    `<section class="cm-ch vc-ov" data-ch="0">
+      <div class="vc-ov-tx">
+        <div class="eyebrow">( 01 · ${esc(VO.org)} )</div>
+        <h3 class="vc-h">以内容运营为核心，<br>串联账号、IP、<em>数据</em><br>与品牌协作。</h3>
+        <span class="vc-role">${esc(VO.role)}</span>
+        <div class="vc-prac">${VO.practice.map((p, i) => `<div class="cm-card"><span class="mono">0${i + 1}</span><b>${esc(p.k)}</b><p>${esc(p.t)}</p></div>`).join("")}</div>
+      </div>
+      <figure class="vc-hero"><img src="${ci("hero")}" alt="Vita Coco 品牌 IP 小椰子" loading="lazy"><figcaption class="mono">小椰子 · Brand IP</figcaption></figure>
+      <ol class="vc-flow">${VO.flow.map((f, i) => `<li><span class="mono">0${i + 1}</span><b>${esc(f.k)}</b><i>${esc(f.t)}</i></li>`).join("")}</ol>
+    </section>`,
+    // 02 小椰子
+    `<section class="cm-ch vc-ip" data-ch="1">
+      <div class="vc-ip-tx">
+        ${cmHead("02", "品牌 IP", `让品牌有一张<br><em>会被记住的脸。</em>`)}
+        <p class="vc-lead">${esc(V.ip.line)}</p>
+      </div>
+      <div class="vc-emo">${V.ip.emo.map((e, i) => `<figure>${zoomBtn("emo", i, e.img, e.cap)}<figcaption>${esc(e.cap)}</figcaption></figure>`).join("")}</div>
+    </section>`,
+    // 03 内容系统
+    `<section class="cm-ch vc-sys" data-ch="2">
+      ${cmHead("03", "IP 延展", `从一次创意，<br>到<em>可复用的内容资产。</em>`)}
+      <div class="vc-sys-row">
+        <div class="vc-col"><div class="vc-k"><b>01</b> 系列化内容 · 职场人格测试</div>
+          <div class="vc-series">${VS.series.map((s, i) => `<figure>${zoomBtn("sys", i, s.img, s.k)}<figcaption>${esc(s.k)}</figcaption></figure>`).join("")}</div></div>
+        <div class="vc-col"><div class="vc-k"><b>02</b> 情绪表达资产 · 表情包</div>
+          <div class="vc-stk">${VS.stickers.map((s, i) => `<figure>${zoomBtn("sys", VS.series.length + i, s.img, s.k)}<figcaption>${esc(s.k)}</figcaption></figure>`).join("")}</div></div>
+      </div>
+    </section>`,
+    // 04 爆款
+    `<section class="cm-ch vc-hit" data-ch="3">
+      <div class="vc-phone">${zoomBtn("vid", 0, VH.img, "小号爆款笔记截图")}</div>
+      <div class="vc-hit-mid">
+        ${cmHead("04", "小号内容突破", `从<em>打工人场景</em>切入。`)}
+        <div class="vc-big">${VH.big.map((b) => `<div><b class="mono" data-vc="${b.v}">0</b><span>${esc(b.u + b.l)}</span></div>`).join("")}</div>
+        <ul class="vc-small">${VH.small.map((s) => `<li><b class="mono">${esc(s.v)}</b><span>${esc(s.l)}</span></li>`).join("")}</ul>
+        <p class="vc-src">${esc(VH.src)}</p>
+      </div>
+      <ol class="vc-steps"><li class="vc-k">我的贡献</li>${VH.steps.map((s, i) => `<li><span class="mono">0${i + 1}</span><b>${esc(s.k)}</b><p>${esc(s.t)}</p></li>`).join("")}</ol>
+    </section>`,
+    // 05 双账号
+    `<section class="cm-ch vc-acc" data-ch="4">
+      ${cmHead("05", "账号矩阵", `官方号承接品牌表达，<br>小号<em>验证内容方向。</em>`)}
+      <div class="vc-accs">${V.accounts.map((a) => `<div class="vc-acct${a.videos ? " sub" : ""}">
+        <div class="vc-acct-tx"><span class="eyebrow">${esc(a.k)}</span><b class="vc-an">${esc(a.name)}</b><span class="vc-ar">${esc(a.role)}</span>
+          <ul>${a.pts.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>
+          <div class="vc-fans"><span><b class="mono">${esc(a.fans)}</b>粉丝</span><span><b class="mono">${esc(a.likes)}</b>获赞与收藏</span></div></div>
+        ${a.videos ? `<div class="vc-thumbs">${a.videos.map((v, i) => zoomBtn("vid", i + 1, v, "小号笔记截图")).join("")}</div>` : ""}
+      </div>`).join("")}</div>
+      <div class="vc-growth"><span class="vc-k">接手后小号整体表现 · 环比</span>${V.growth.map((g) => `<div><span>${esc(g.k)}</span><b class="mono">${esc(g.v)}</b><i class="mono">${esc(g.d)}</i></div>`).join("")}</div>
+    </section>`,
+    // 06 品牌协作
+    `<section class="cm-ch vc-col3" data-ch="5">
+      ${cmHead("06", "品牌协作", `从品牌需求，<br>走到<em>用户内容。</em>`)}
+      <div class="vc-3">
+        <div class="cm-card"><div class="vc-k"><b>01</b> 品牌方视角 · KOC / PR</div><p>${esc(VC.koc)}</p>
+          <ol class="vc-chain">${VC.chain.map((c) => `<li>${esc(c)}</li>`).join("")}</ol></div>
+        <div class="cm-card vc-cr"><div class="vc-k"><b>02</b> 创作者视角</div><p>${esc(VC.creator)}</p>
+          <div class="vc-crs">${VC.cases.map((c, i) => `<figure>${zoomBtn("cr", i, c.img, c.k)}<figcaption><b>${esc(c.k)}</b><span>${esc(c.nums)}</span></figcaption></figure>`).join("")}</div></div>
+        <div class="cm-card"><div class="vc-k"><b>03</b> 线下内容采集</div><p>${esc(VC.offline)}</p>
+          <div class="vc-co mono">BUNDABERG<br>× VITA COCO</div></div>
+      </div>
+    </section>`,
+  ].join("");
+  // 数字滚动（爆款章节）
+  const vcCount = () => $$("[data-vc]").forEach((el) => {
+    const t = +el.dataset.vc;
+    if (!hasGsap) { el.textContent = t.toFixed(2); return; }
+    const o = { v: 0 }; gsap.to(o, { v: t, duration: 1.5, ease: "expo.out", delay: 0.2, onUpdate: () => (el.textContent = o.v.toFixed(2)) });
+  });
+  const vcCh = makeChapters($("#m-brand"), V.chapters, (i) => { if (i === 3) vcCount(); });
+
   // 大图浏览
   const lb = $("#lb"), lbImg = $("#lbImg");
   let li = 0, lbFrom = null, lbSet = gallery;
@@ -314,6 +383,7 @@
     e.stopPropagation(); openLb(+b.dataset.gi, b);
   }));
   const evSet = C.test.evidence.map((e) => ({ src: `media/comi/ev-${e.img}.webp`, cap: `用户测试原始对话 · ${e.k}` }));
+  $$(".vc-zoom").forEach((b) => b.addEventListener("click", () => openLb(+b.dataset.zi, b, vcSets[b.dataset.zset])));
   $$(".cm-shot").forEach((b) => b.addEventListener("click", () => openLb(+b.dataset.ev, b, evSet)));
   $("#lbPrev").addEventListener("click", () => showLb(li - 1));
   $("#lbNext").addEventListener("click", () => showLb(li + 1));
@@ -331,10 +401,6 @@
     if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; tx = null;
     if (Math.abs(dx) > 50) showLb(li + (dx < 0 ? 1 : -1));
   });
-
-  $("#stats").innerHTML = S.stats.map((s, i) => `
-    <div class="stat"><div class="v mono"><span data-i="${i}">${fmt(s.value, s.decimals)}</span><small>${esc(s.suffix)}</small></div>
-    <div class="lb">${esc(s.label)}</div><div class="nt">${esc(s.note)}</div></div>`).join("");
 
   /* ---------- 洞洞板目录 ---------- */
   const L = S.legend;
@@ -384,8 +450,8 @@
     }
     if (key === "art") artReset();
     if (key === "contact") contactIn();
-    if (key === "comi") cmGo(0, true);
-    if (key === "brand" && hasGsap) countUp();
+    if (key === "comi") cmCh.go(0, true);
+    if (key === "brand") vcCh.go(0, true);
     setTimeout(() => $(".m-close", m).focus({ preventScroll: true }), 50);
   }
   function closeModal(instant) {
@@ -464,12 +530,6 @@
   addEventListener("resize", () => { if (th.classList.contains("on") && window.gsap) gsap.set(box, fullRect()); });
 
   /* ---------- 大数字计数（打开 03 浮窗时） ---------- */
-  function countUp() {
-    S.stats.forEach((s, i) => {
-      const el = $(`[data-i="${i}"]`), o = { v: 0 };
-      gsap.to(o, { v: s.value, duration: 1.6, ease: "expo.out", delay: 0.25, onUpdate: () => (el.textContent = fmt(o.v, s.decimals)) });
-    });
-  }
 
   /* ---------- 离线缓存（需在 https 或 localhost 下生效） ---------- */
   if ("serviceWorker" in navigator && location.protocol !== "file:") navigator.serviceWorker.register("sw.js").catch(() => {});

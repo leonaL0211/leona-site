@@ -707,3 +707,130 @@ html.modal-open{overflow:hidden}
 .bc-wx:hover .bc-wx-pop,.bc-wx:focus-within .bc-wx-pop,.bc-wx.open .bc-wx-pop{opacity:1;visibility:visible;transform:translate(-50%,0) scale(1)}
 .bc-wx:hover .bc-btn,.bc-wx.open .bc-btn{background:var(--pink);border-color:var(--pink)}
 @media (max-width:820px){.bc-wx-pop{left:0;transform:translate(0,8px) scale(.96);transform-origin:20% 100%}.bc-wx-pop::after{left:40px}.bc-wx:hover .bc-wx-pop,.bc-wx:focus-within .bc-wx-pop,.bc-wx.open .bc-wx-pop{transform:translate(0,0) scale(1)}}
+
+/* ---------- 03 Brand Cases · Vita Coco（沿用 COMI 的章节样式） ---------- */
+.m-body.chap{display:flex;flex-direction:column}
+.vc-zoom{display:block;width:100%;height:100%;border-radius:12px;overflow:hidden;cursor:zoom-in;background:var(--white);transition:transform .3s var(--ease),box-shadow .3s}
+.vc-zoom img{width:100%;height:100%;object-fit:cover;display:block}
+.vc-zoom:hover{transform:translateY(-3px);box-shadow:0 18px 30px -20px rgba(6,34,95,.6)}
+.vc-k{font-size:12.5px;font-weight:600;letter-spacing:.02em}
+.vc-k b{color:var(--pink);background:var(--blue);border-radius:4px;padding:0 5px;margin-right:4px;font-size:11px}
+.vc-lead{font-size:clamp(14px,min(1.2vw,2.1vh),16px);line-height:1.75}
+.vc-h{font-size:clamp(26px,min(3.2vw,5.4vh),50px);font-weight:700;line-height:1.1;letter-spacing:-.035em;margin-top:8px}
+.vc-h em,.vc-ov em{font-style:normal;background:linear-gradient(transparent 68%,var(--pink) 68%)}
+
+/* 01 概览 */
+.vc-ov{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:clamp(14px,2.4vh,24px) clamp(20px,3vw,44px);align-content:stretch}
+.vc-ov-tx{display:flex;flex-direction:column;justify-content:center;gap:clamp(10px,2vh,18px);min-height:0}
+.vc-role{align-self:flex-start;background:var(--blue-l);border-radius:99px;padding:5px 14px;font-size:12.5px;font-weight:500}
+.vc-prac{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.vc-prac .cm-card{padding:clamp(10px,1.8vh,16px) 16px;gap:4px}
+.vc-prac .cm-card b{font-size:clamp(14px,min(1.3vw,2.3vh),17px)}
+.vc-prac .cm-card p{font-size:12.5px;line-height:1.55}
+.vc-hero{position:relative;min-height:0;border-radius:18px;background:var(--blue-l);overflow:hidden;display:flex;align-items:center;justify-content:center}
+.vc-hero img{height:100%;max-height:100%;width:auto;max-width:100%;object-fit:contain;mix-blend-mode:multiply}
+.vc-hero figcaption{position:absolute;left:16px;bottom:12px;font-size:11px;letter-spacing:.14em}
+.vc-flow{grid-column:1/-1;list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--line);padding-top:clamp(10px,1.8vh,16px)}
+.vc-flow li{position:relative;display:flex;flex-direction:column;gap:2px;padding-right:18px}
+.vc-flow li:not(:last-child)::after{content:"→";position:absolute;right:14px;top:14px;color:var(--pink);font-weight:700}
+.vc-flow .mono{font-size:10px;color:var(--ink-2)}
+.vc-flow b{font-size:14px}
+.vc-flow i{font-style:normal;font-size:11.5px;color:var(--ink-2)}
+
+/* 02 小椰子 */
+.vc-ip{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:center;gap:clamp(20px,3.4vw,52px)}
+.vc-ip-tx{display:flex;flex-direction:column;gap:clamp(12px,2.4vh,22px)}
+.vc-emo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1vw,14px);align-self:center}
+.vc-emo figure{display:flex;flex-direction:column;gap:6px;min-width:0}
+.vc-emo .vc-zoom{aspect-ratio:1;height:auto}
+.vc-emo figcaption{font-size:12px;color:var(--ink-2);text-align:center}
+
+/* 03 内容系统 */
+.vc-sys-row{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1.15fr);gap:clamp(16px,2.4vw,32px);min-height:0}
+.vc-col{display:flex;flex-direction:column;gap:12px;min-width:0}
+.vc-series{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(6px,.8vw,12px)}
+.vc-series figure,.vc-stk figure{display:flex;flex-direction:column;gap:6px;min-width:0}
+.vc-series .vc-zoom{aspect-ratio:804/1748;height:auto;max-height:46vh;border:1px solid var(--line)}
+.vc-series .vc-zoom img{object-position:top}
+.vc-stk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(6px,.8vw,12px)}
+.vc-stk .vc-zoom{aspect-ratio:1086/1448;height:auto;border:1px solid var(--line)}
+.vc-series figcaption,.vc-stk figcaption{font-size:12px;font-weight:600;text-align:center}
+
+/* 04 爆款 */
+.vc-hit{display:grid;grid-template-columns:auto minmax(0,1.2fr) minmax(0,.9fr);align-items:center;gap:clamp(20px,3vw,48px)}
+.vc-phone{height:min(100%,560px);aspect-ratio:1206/2622;border-radius:22px;border:6px solid var(--blue);overflow:hidden;box-shadow:0 26px 44px -24px rgba(6,34,95,.55)}
+.vc-phone .vc-zoom{border-radius:0}
+.vc-phone .vc-zoom img{object-position:top}
+.vc-hit-mid{display:flex;flex-direction:column;gap:clamp(12px,2.4vh,22px)}
+.vc-big{display:flex;flex-direction:column;gap:4px}
+.vc-big div{display:flex;align-items:baseline;gap:10px}
+.vc-big b{font-size:clamp(48px,min(6vw,10vh),104px);font-weight:700;letter-spacing:-.05em;line-height:1}
+.vc-big span{font-size:clamp(16px,1.6vw,22px);font-weight:700}
+.vc-small{list-style:none;display:grid;grid-template-columns:repeat(4,auto);justify-content:start;gap:clamp(14px,2vw,28px);border-top:2px solid var(--blue);padding-top:12px}
+.vc-small b{display:block;font-size:clamp(18px,1.8vw,24px);font-weight:700}
+.vc-small span{font-size:12px;color:var(--ink-2)}
+.vc-src{font-size:11.5px;color:var(--ink-2)}
+.vc-steps{list-style:none;display:flex;flex-direction:column;gap:clamp(8px,1.6vh,14px)}
+.vc-steps li:not(.vc-k){background:var(--blue-l);border-radius:14px;padding:clamp(10px,1.8vh,16px) 16px;display:grid;grid-template-columns:auto 1fr;gap:2px 10px}
+.vc-steps .mono{grid-row:span 2;font-size:11px;font-weight:600;color:var(--ink-2);padding-top:3px}
+.vc-steps b{font-size:15px}
+.vc-steps p{font-size:13px;line-height:1.6;color:var(--ink-2)}
+
+/* 05 双账号 */
+.vc-accs{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(12px,1.6vw,20px)}
+.vc-acct{background:var(--blue-l);border-radius:18px;padding:clamp(14px,2.4vh,24px) clamp(16px,1.8vw,26px);display:flex;gap:16px;min-width:0}
+.vc-acct.sub{background:var(--blue);color:var(--white)}
+.vc-acct.sub .eyebrow,.vc-acct.sub .vc-fans span{color:rgba(255,255,255,.75)}
+.vc-acct-tx{flex:1;display:flex;flex-direction:column;gap:6px;min-width:0}
+.vc-an{font-size:clamp(20px,min(2vw,3.4vh),28px);letter-spacing:-.02em}
+.vc-ar{align-self:flex-start;background:var(--pink);color:var(--blue);font-size:12px;font-weight:600;border-radius:4px;padding:1px 8px}
+.vc-acct ul{list-style:none;font-size:13px;line-height:1.7;margin-top:2px}
+.vc-acct li::before{content:"· ";color:var(--pink);font-weight:700}
+.vc-fans{display:flex;gap:20px;margin-top:auto;padding-top:8px;border-top:1px solid currentColor;border-color:rgba(9,49,141,.15)}
+.vc-acct.sub .vc-fans{border-color:rgba(255,255,255,.25)}
+.vc-fans span{font-size:12px;color:var(--ink-2)}
+.vc-fans b{display:block;font-size:clamp(20px,2vw,28px);color:inherit;letter-spacing:-.03em}
+.vc-acct.sub .vc-fans b{color:var(--white)}
+.vc-thumbs{display:flex;gap:10px;flex:none;height:clamp(150px,30vh,250px)}
+.vc-thumbs .vc-zoom{aspect-ratio:1206/2622;width:auto;border-radius:10px;border:2px solid rgba(255,255,255,.5)}
+.vc-thumbs .vc-zoom img{object-position:top}
+.vc-growth{display:flex;align-items:center;gap:clamp(14px,2.6vw,40px);flex-wrap:wrap;border-top:1px solid var(--line);padding-top:clamp(10px,1.8vh,16px)}
+.vc-growth > div{display:flex;align-items:baseline;gap:8px}
+.vc-growth span{font-size:12.5px;color:var(--ink-2)}
+.vc-growth b{font-size:clamp(18px,1.8vw,24px);font-weight:700}
+.vc-growth i{font-style:normal;font-size:12px;font-weight:700;background:var(--pink);border-radius:4px;padding:0 6px}
+
+/* 06 品牌协作 */
+.vc-3{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) minmax(0,.9fr);gap:clamp(10px,1.4vw,18px);align-items:stretch}
+.vc-3 .cm-card{gap:10px;padding:clamp(14px,2.2vh,22px) clamp(14px,1.4vw,20px)}
+.vc-3 .cm-card p{font-size:13px;line-height:1.7;color:var(--blue)}
+.vc-chain{list-style:none;display:flex;flex-direction:column;gap:5px;margin-top:auto;counter-reset:c}
+.vc-chain li{counter-increment:c;background:var(--white);border-radius:8px;padding:5px 10px;font-size:12.5px;font-weight:600;display:flex;gap:10px}
+.vc-chain li::before{content:"0" counter(c);font:600 10.5px/1.9 "Instrument Sans",sans-serif;color:var(--ink-2)}
+.vc-crs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:auto}
+.vc-crs figure{display:flex;flex-direction:column;gap:6px;min-width:0}
+.vc-crs .vc-zoom{aspect-ratio:300/345;height:auto;max-height:30vh}
+.vc-crs figcaption b{display:inline-block;background:var(--pink);border-radius:4px;padding:0 6px;font-size:11.5px}
+.vc-crs figcaption span{display:block;font-size:11.5px;color:var(--ink-2);margin-top:3px}
+.vc-3 .cm-card > .vc-co{margin-top:auto;background:var(--blue);color:var(--white);border-radius:12px;padding:16px;font-size:clamp(16px,1.6vw,22px);font-weight:700;letter-spacing:.06em;line-height:1.25}
+
+@media (max-width:1100px){
+  .vc-hit{grid-template-columns:auto minmax(0,1fr)}
+  .vc-steps{grid-column:1/-1;flex-direction:row}
+  .vc-steps li.vc-k{display:none}
+  .vc-steps li{flex:1}
+  .vc-phone{height:min(100%,380px)}
+  .vc-small{grid-template-columns:repeat(2,auto)}
+}
+@media (max-width:820px){
+  .vc-ov,.vc-ip,.vc-hit,.vc-sys-row,.vc-accs,.vc-3{grid-template-columns:minmax(0,1fr)}
+  .vc-ov{grid-template-rows:none}
+  .vc-hero{height:240px}
+  .vc-flow{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .vc-flow li::after{display:none}
+  .vc-series{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .vc-phone{height:420px;justify-self:center}
+  .vc-steps{flex-direction:column}
+  .vc-acct{flex-direction:column}
+  .vc-thumbs{height:220px}
+}
