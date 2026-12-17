@@ -18,18 +18,18 @@
   $$("[data-bind-href=mailto]").forEach((a) => (a.href = "mailto:" + S.email));
   const mail = $("#mail"); mail.textContent = S.email; mail.href = "mailto:" + S.email;
 
-  /* ---------- 01 About Me（简历） ---------- */
+  /* ---------- 01 About Me（一页式简历） ---------- */
   const A = S.about, hl = (t) => esc(t).replace(/(\d[\d.,]*\s?万\+|\d[\d.]*%)/g, '<span class="hl">$1</span>');
-  $("#pfClaim").innerHTML = `${esc(A.claim[0])}<br><em>${esc(A.claim[1])}</em>`;
+  $("#pfClaim").innerHTML = `${esc(A.claim[0])}<br>${esc(A.claim[1])}`;
   $("#pfZh").textContent = A.zh;
   $("#pfBio").innerHTML = A.bio.map((t) => `<p>${hl(t)}</p>`).join("");
-  $("#pfExp").innerHTML = A.experience.map((e) => `<li><span class="tm mono">${esc(e.time)}</span>
-      <div class="ti">${esc(e.title)}</div><div class="og">${esc(e.org)}</div><div class="ln">${esc(e.line)}</div>
-      <div class="tg">${e.tags.map(esc).join(" · ")}</div></li>`).join("");
+  $("#pfExp").innerHTML = A.experience.map((e) => `<li><div class="r1"><b>${esc(e.title)}</b><span class="tm mono">${esc(e.time)}</span></div>
+      <div class="og">${esc(e.org)}</div><div class="ln">${esc(e.line)}</div></li>`).join("");
   $("#pfEdu").innerHTML = A.education.map((e) => `<li><span class="tm mono">${esc(e.time)}</span><b>${esc(e.school)}</b><span>${esc(e.degree)}</span></li>`).join("");
   $("#pfHl").innerHTML = A.highlights.map((h) => `<li><b>${esc(h.big)}</b><span>${esc(h.text)}</span></li>`).join("");
-  const chips = (a) => a.map((x) => `<span>${esc(x)}</span>`).join("");
-  $("#pfFocus").innerHTML = chips(A.focus); $("#pfSkills").innerHTML = chips(A.skills); $("#pfTools").innerHTML = chips(A.tools);
+  const lis = (a) => a.map((x) => `<li>${esc(x)}</li>`).join("");
+  $("#pfFocus").innerHTML = A.focus.map((x) => `<span>${esc(x)}</span>`).join("");
+  $("#pfSkills").innerHTML = lis(A.skills); $("#pfTools").innerHTML = lis(A.tools);
 
   /* ---------- 03 / 04 项目区块 ---------- */
   const caseHTML = (p) => `
@@ -50,14 +50,13 @@
   const byId = (id) => S.projects.find((p) => p.id === id);
   $("#brandCases").innerHTML = ["vitacoco", "perrier"].map(byId).filter(Boolean).map(caseHTML).join("");
 
-  /* ---------- 04 插画：三个入口 + 三只鹦鹉手风琴轮播 ---------- */
+  /* ---------- 04 插画：入口吊牌 → 介绍 → 作品，全程点击，不滚动 ---------- */
   const AR = S.art, P = AR.parrots, isTouch = !matchMedia("(hover:hover)").matches;
-  $("#artNav").innerHTML = AR.entries.map((e, i) => `
-    <button class="art-tab${i === 0 ? " on" : ""}" role="tab" aria-selected="${i === 0}" aria-controls="ap-${e.id}" data-tab="${e.id}">
-      <span class="at-no mono">${e.no}</span>
-      <span class="at-tx"><span class="at-kind">${esc(e.kind)}${e.ready ? "" : '<i class="at-wip">整理中</i>'}</span>
-        <b class="at-tt">${esc(e.title)}</b><span class="at-en">${esc(e.en)}</span></span>
-      ${e.thumb ? `<img class="at-th" src="${esc(e.thumb)}" alt="" loading="lazy">` : `<span class="at-th at-ph" aria-hidden="true">${e.no}</span>`}
+  const pillImg = (e) => e.thumb ? `<span class="pill-img"><img src="${esc(e.thumb)}" alt="" loading="lazy"></span>`
+    : `<span class="pill-img pill-ph"><i class="mono">${e.no}</i><em>整理中</em></span>`;
+  $("#artPills").innerHTML = AR.entries.map((e) => `
+    <button class="pill" data-go="${e.id}" aria-label="${esc(e.no + " " + e.title)}">
+      ${pillImg(e)}<span class="pill-no mono">${e.no}</span><b>${esc(e.title)}</b><span class="pill-k">${esc(e.kind)}</span>
     </button>`).join("");
 
   let gi = 0; const gallery = []; // 所有作品按顺序编号，给大图浏览用
@@ -73,31 +72,57 @@
       </div>
     </div>`).join("");
 
-  const wipHTML = (id, d) => `
-    <div class="ap-intro"><div class="eyebrow">( ${esc(AR.entries.find((e) => e.id === id).no)} · ${esc(AR.entries.find((e) => e.id === id).kind)} )</div>
-      <div><h3>${esc(d.title)}</h3><p class="ln">${esc(d.line)}</p>
-      ${d.facts.length ? `<div class="tags">${d.facts.map((f) => `<span>${esc(f)}</span>`).join("")}</div>` : ""}</div></div>
-    <div class="ap-wip ph">作品图整理中</div>`;
+  const introHTML = (e, d) => {
+    const facts = (d.facts || []).map((f) => (typeof f === "string" ? { big: "", text: f } : f));
+    const factsHTML = facts.length
+      ? `<ul class="ad-facts${facts[0].big ? "" : " plain"}">${facts.map((f) => `<li>${f.big ? `<b>${esc(f.big)}</b>` : ""}<span>${esc(f.text)}</span></li>`).join("")}</ul>`
+      : "";
+    const title = d.title2 ? `${esc(d.title2[0])}<br><em>${esc(d.title2[1])}</em>` : esc(d.title);
+    const cta = e.ready ? `<button class="ad-cta" data-works>看作品 · ${gallery.length} 张 <span>→</span></button>`
+      : `<span class="ad-cta off">作品整理中</span>`;
+    return `<div class="ad-intro">
+      <div class="ad-pill">${pillImg(e)}</div>
+      <div class="ad-tx">
+        <div class="eyebrow">( ${esc(e.no)} · ${esc(e.kind)}${d.year ? " · " + esc(d.year) : ""} )</div>
+        <h3>${title}</h3>
+        <div class="ad-en">${esc(d.en || e.en)}</div>
+        <p class="ln">${esc(d.line)}</p>
+        ${factsHTML}
+        ${cta}
+      </div></div>`;
+  };
+  const worksHTML = (e) => `<div class="ad-works" hidden>
+        <div class="aw-head"><button class="aw-back" data-intro>← 介绍</button>
+          <b>${esc(e.title)}</b><span class="eyebrow">${isTouch ? "点一条展开 · 点图放大" : "光标移上去展开 · 点图放大"}</span></div>
+        <div class="acc">${accHTML}</div></div>`;
+  $("#artDetail").innerHTML = AR.entries.map((e) => `
+    <div class="ad-one" data-id="${e.id}" hidden>
+      ${introHTML(e, e.id === "parrots" ? { ...P, title2: P.title } : AR[e.id])}
+      ${e.ready ? worksHTML(e) : ""}
+    </div>`).join("");
 
-  $("#artPanels").innerHTML = `
-    <div class="art-panel on" id="ap-parrots" role="tabpanel">
-      <div class="ap-intro"><div class="eyebrow">( 01 · 原创 IP · ${esc(P.year)} )</div>
-        <div><h3>${esc(P.title[0])}<br><em>${esc(P.title[1])}</em></h3><div class="ap-en">${esc(P.en)}</div><p class="ln">${esc(P.line)}</p></div></div>
-      <ul class="ap-facts">${P.facts.map((f) => `<li><b>${esc(f.big)}</b><span>${esc(f.text)}</span></li>`).join("")}</ul>
-      <div class="acc-hint eyebrow"><span>( Works · 作品 )</span><span>${isTouch ? "点一条展开 · 点图放大" : "光标移上去展开 · 点图放大"}</span></div>
-      <div class="acc" id="acc">${accHTML}</div>
-    </div>
-    <div class="art-panel" id="ap-books" role="tabpanel" hidden>${wipHTML("books", AR.books)}</div>
-    <div class="art-panel" id="ap-chinadaily" role="tabpanel" hidden>${wipHTML("chinadaily", AR.chinadaily)}</div>`;
-
-  // 入口切换
-  $$(".art-tab").forEach((b) => b.addEventListener("click", () => {
-    const id = b.dataset.tab, pane = $("#ap-" + id);
-    if (!pane.hidden) return;
-    $$(".art-tab").forEach((x) => { x.classList.toggle("on", x === b); x.setAttribute("aria-selected", x === b); });
-    $$(".art-panel").forEach((p) => { p.hidden = p !== pane; p.classList.toggle("on", p === pane); });
-    if (hasGsap) gsap.fromTo(pane, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.55, ease: "expo.out" });
-  }));
+  // 视图切换：入口 / 某个板块的介绍 / 作品
+  const artEntries = $("#artEntries"), artDetail = $("#artDetail"), artBack = $("#artBack");
+  const fadeIn = (el) => { if (hasGsap) gsap.fromTo(el, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out", clearProps: "transform" }); };
+  const artShow = (id, works) => {
+    if (!id) {
+      artDetail.hidden = true; artEntries.hidden = false; artBack.hidden = true; fadeIn(artEntries);
+      if (hasGsap) gsap.fromTo(".pill", { y: -40, rotation: () => gsap.utils.random(-6, 6), opacity: 0 },
+        { y: 0, rotation: 0, opacity: 1, duration: 0.9, ease: "elastic.out(1,0.6)", stagger: 0.07 });
+      return;
+    }
+    artEntries.hidden = true; artDetail.hidden = false; artBack.hidden = false;
+    $$(".ad-one", artDetail).forEach((x) => (x.hidden = x.dataset.id !== id));
+    const one = $(`.ad-one[data-id="${id}"]`, artDetail), w = $(".ad-works", one), intro = $(".ad-intro", one);
+    if (w) w.hidden = !works;
+    intro.hidden = !!works;
+    fadeIn(works ? w : intro);
+  };
+  $$(".pill").forEach((b) => b.addEventListener("click", () => artShow(b.dataset.go)));
+  artBack.addEventListener("click", () => artShow(null));
+  $$("[data-works]").forEach((b) => b.addEventListener("click", () => artShow(b.closest(".ad-one").dataset.id, true)));
+  $$("[data-intro]").forEach((b) => b.addEventListener("click", () => artShow(b.closest(".ad-one").dataset.id)));
+  const artReset = () => { artDetail.hidden = true; artEntries.hidden = false; artBack.hidden = true; };
 
   // 手风琴：桌面光标移上去展开，触屏点一下展开
   const accItems = $$(".acc-it");
@@ -203,6 +228,7 @@
       gsap.fromTo($(".m-scrim", m), { opacity: 0 }, { opacity: 1, duration: 0.4 });
       gsap.fromTo(panel, { scale: 0.35, opacity: 0, rotation: -4 }, { scale: 1, opacity: 1, rotation: 0, duration: 0.7, ease: "expo.out" });
     }
+    if (key === "art") artReset();
     if (key === "comi") $("#mini").play().catch(() => {});
     if (key === "brand" && hasGsap) countUp();
     setTimeout(() => $(".m-close", m).focus({ preventScroll: true }), 50);

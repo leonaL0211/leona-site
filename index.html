@@ -61,23 +61,28 @@
 <!-- ===== 挂件浮窗 ===== -->
 <div class="modal" id="m-about" role="dialog" aria-modal="true" aria-label="01 · About Me · 简历" hidden>
   <div class="m-scrim" data-close></div>
-  <div class="m-panel">
+  <div class="m-panel fit">
     <div class="m-bar"><span class="eyebrow">01 · About Me · 简历</span><button class="m-close" data-close>关闭 ✕</button></div>
     <div class="m-body">
-<section class="profile">
-  <div class="pf-head">
-    <div class="eyebrow">( About · 关于我 )</div>
-    <div>
-      <h2 class="pf-claim" id="pfClaim"></h2>
-      <p class="pf-zh" id="pfZh"></p>
-      <div class="pf-bio" id="pfBio"></div>
-    </div>
+<section class="cv">
+  <aside class="cv-side">
+    <img class="cv-photo" src="media/about-photo.jpg" alt="Leona Liu 刘力源">
+    <h2 class="cv-name">Leona Liu<span>刘力源</span></h2>
+    <p class="cv-claim" id="pfClaim"></p>
+    <p class="cv-zh" id="pfZh"></p>
+    <div class="cv-chips" id="pfFocus"></div>
+    <dl class="cv-meta"><dt>Based</dt><dd>Shanghai</dd><dt>Class of</dt><dd>2027</dd><dt>Email</dt><dd><a data-bind-href="mailto" data-bind="email"></a></dd></dl>
+  </aside>
+  <div class="cv-main">
+    <h4>Profile · 自我介绍</h4><div class="cv-bio" id="pfBio"></div>
+    <h4>Experience · 经历</h4><ol class="cv-exp" id="pfExp"></ol>
+    <h4>Education · 教育</h4><ul class="cv-edu" id="pfEdu"></ul>
   </div>
-  <div class="pf-grid">
-    <div class="pf-col"><h4>Experience · 经历</h4><ol class="exp" id="pfExp"></ol></div>
-    <div class="pf-col"><h4>Education · 教育</h4><ul class="edu" id="pfEdu"></ul><h4>Highlights · 代表成果</h4><ul class="hls" id="pfHl"></ul></div>
-    <div class="pf-col"><h4>Focus · 关注领域</h4><div class="chips solid" id="pfFocus"></div><h4>Skills · 技能</h4><div class="chips" id="pfSkills"></div><h4>Tools · 工具</h4><div class="chips" id="pfTools"></div></div>
-  </div>
+  <aside class="cv-aside">
+    <h4>Highlights · 成果</h4><ul class="cv-hl" id="pfHl"></ul>
+    <h4>Skills · 技能</h4><ul class="cv-list" id="pfSkills"></ul>
+    <h4>Tools · 工具</h4><ul class="cv-list" id="pfTools"></ul>
+  </aside>
 </section>
     </div>
   </div>
@@ -137,17 +142,15 @@
 
 <div class="modal" id="m-art" role="dialog" aria-modal="true" aria-label="04 · Illustration · 插画、出版与原创 IP" hidden>
   <div class="m-scrim" data-close></div>
-  <div class="m-panel">
-    <div class="m-bar"><span class="eyebrow">04 · Illustration · 插画、出版与原创 IP</span><button class="m-close" data-close>关闭 ✕</button></div>
-    <div class="m-body">
-<section class="art">
-  <div class="art-head">
-    <div class="eyebrow">( Illustration · 插画 · 出版 · 原创 IP )</div>
-    <h2>画画这件事，<br>我做成了<em>三条线。</em></h2>
-  </div>
-  <nav class="art-nav" id="artNav" role="tablist" aria-label="插画板块"></nav>
-  <div id="artPanels"></div>
-</section>
+  <div class="m-panel fit">
+    <div class="m-bar"><span class="m-bar-l"><button class="m-back" id="artBack" hidden>← 返回板块</button><span class="eyebrow">04 · Illustration · 插画、出版与原创 IP</span></span><button class="m-close" data-close>关闭 ✕</button></div>
+    <div class="m-body art" id="art">
+      <div class="art-view ae" id="artEntries">
+        <div class="ae-head"><div class="eyebrow">( Illustration · 插画 )</div><h2>插画 · 出版 · 原创 IP</h2></div>
+        <div class="pills" id="artPills"></div>
+        <div class="ae-hint eyebrow">点一个吊牌 · 看介绍</div>
+      </div>
+      <div class="art-view ad" id="artDetail" hidden></div>
     </div>
   </div>
 </div>
