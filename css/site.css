@@ -850,7 +850,7 @@ html.modal-open{overflow:hidden}
 .bs-card{position:absolute;inset:0;border-radius:26px;padding:clamp(18px,3vh,30px) clamp(20px,2.4vw,32px);display:flex;flex-direction:column;overflow:hidden;cursor:pointer;transform-origin:50% 100%;
   box-shadow:0 2px 0 rgba(255,255,255,.35) inset,0 30px 50px -26px rgba(6,34,95,.6),0 4px 12px -6px rgba(6,34,95,.3);outline-offset:4px;-webkit-tap-highlight-color:transparent}
 .bs-card.t-blue{background:var(--blue);color:var(--white)}
-.bs-card.t-green{background:#0A7A45;color:var(--white)}
+.bs-card.t-green{background:var(--white);color:#0A7A45;box-shadow:0 0 0 1px rgba(10,122,69,.18),0 30px 50px -26px rgba(6,34,95,.45),0 4px 12px -6px rgba(6,34,95,.2)}
 .bs-card.t-pink{background:var(--pink);color:var(--blue)}
 .bs-ring{position:absolute;right:-18%;top:-30%;width:62%;aspect-ratio:1;border-radius:50%;border:1px solid currentColor;opacity:.3;pointer-events:none}
 .bs-cat{font-size:clamp(9.5px,.8vw,11px);letter-spacing:.18em;text-transform:uppercase;opacity:.8}
