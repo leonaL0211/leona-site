@@ -956,3 +956,6 @@ html.modal-open{overflow:hidden}
   .br-hand .vc-zoom{max-height:none;width:100%}
   .br-pages .vc-zoom{max-height:none;width:100%}
 }
+
+/* ---------- 插画手风琴：跨页横图两列排 ---------- */
+.acc-it.wide .acc-imgs{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;grid-auto-rows:minmax(0,1fr)}

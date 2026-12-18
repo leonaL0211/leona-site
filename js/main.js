@@ -40,18 +40,18 @@
       ${pillImg(e)}<span class="pill-no mono">${e.no}</span><b>${esc(e.title)}</b><span class="pill-k">${esc(e.kind)}</span>
     </button>`).join("");
 
-  let gi = 0; const gallery = []; // 所有作品按顺序编号，给大图浏览用
-  const accHTML = P.series.map((s, si) => `
-    <div class="acc-it${si === 0 ? " on" : ""}" data-si="${si}" tabindex="0" role="button" aria-expanded="${si === 0}" aria-label="${esc(s.en + " " + s.zh)}">
+  const galleries = {}; // 每个板块自己的作品序列，给大图浏览用
+  const accHTML = (id, series) => { const g = (galleries[id] = []); return series.map((s, si) => `
+    <div class="acc-it${si === 0 ? " on" : ""}${s.wide ? " wide" : ""}" data-si="${si}" tabindex="0" role="button" aria-expanded="${si === 0}" aria-label="${esc(s.en + " " + s.zh)}">
       <img class="acc-bg" src="${esc(s.images[0].src)}" alt="" loading="lazy">
       <div class="acc-lab"><span class="mono">${String(si + 1).padStart(2, "0")}</span><b>${esc(s.en)}</b><span class="zh">${esc(s.zh)}</span></div>
       <div class="acc-open">
-        <div class="acc-imgs">${s.images.map((im) => { gallery.push(im); return `
-          <button class="acc-img" data-gi="${gi++}" aria-label="放大查看 ${esc(im.cap)}"><img src="${esc(im.src)}" alt="${esc(im.cap)}" loading="lazy"></button>`; }).join("")}</div>
-        <div class="acc-cap"><span class="mono">${String(si + 1).padStart(2, "0")} / ${String(P.series.length).padStart(2, "0")}</span>
+        <div class="acc-imgs">${s.images.map((im) => { g.push(im); return `
+          <button class="acc-img" data-set="${id}" data-gi="${g.length - 1}" aria-label="放大查看 ${esc(im.cap)}"><img src="${esc(im.src)}" alt="${esc(im.cap)}" loading="lazy"></button>`; }).join("")}</div>
+        <div class="acc-cap"><span class="mono">${String(si + 1).padStart(2, "0")} / ${String(series.length).padStart(2, "0")}</span>
           <b>${esc(s.en)} · ${esc(s.zh)}</b><span>${esc(s.desc)}</span></div>
       </div>
-    </div>`).join("");
+    </div>`).join(""); };
 
   const introHTML = (e, d) => {
     const facts = (d.facts || []).map((f) => (typeof f === "string" ? { big: "", text: f } : f));
@@ -59,7 +59,8 @@
       ? `<ul class="ad-facts${facts[0].big ? "" : " plain"}">${facts.map((f) => `<li>${f.big ? `<b>${esc(f.big)}</b>` : ""}<span>${esc(f.text)}</span></li>`).join("")}</ul>`
       : "";
     const title = d.title2 ? `${esc(d.title2[0])}<br><em>${esc(d.title2[1])}</em>` : esc(d.title);
-    const cta = e.ready ? `<button class="ad-cta" data-works>看作品 · ${gallery.length} 张 <span>→</span></button>`
+    const n = (d.series || []).reduce((a, s) => a + s.images.length, 0);
+    const cta = e.ready ? `<button class="ad-cta" data-works>看作品 · ${n} 张 <span>→</span></button>`
       : `<span class="ad-cta off">作品整理中</span>`;
     return `<div class="ad-intro">
       <div class="ad-pill">${pillImg(e)}</div>
@@ -72,15 +73,18 @@
         ${cta}
       </div></div>`;
   };
-  const worksHTML = (e) => `<div class="ad-works" hidden>
+  const worksHTML = (e, d) => `<div class="ad-works" hidden>
         <div class="aw-head"><button class="aw-back" data-intro>← 介绍</button>
           <b>${esc(e.title)}</b><span class="eyebrow">${isTouch ? "点一条展开 · 点图放大" : "光标移上去展开 · 点图放大"}</span></div>
-        <div class="acc">${accHTML}</div></div>`;
-  $("#artDetail").innerHTML = AR.entries.map((e) => `
+        <div class="acc">${accHTML(e.id, d.series)}</div></div>`;
+  $("#artDetail").innerHTML = AR.entries.map((e) => {
+    const d = e.id === "parrots" ? { ...P, title2: P.title } : AR[e.id];
+    return `
     <div class="ad-one" data-id="${e.id}" hidden>
-      ${introHTML(e, e.id === "parrots" ? { ...P, title2: P.title } : AR[e.id])}
-      ${e.ready ? worksHTML(e) : ""}
-    </div>`).join("");
+      ${introHTML(e, d)}
+      ${e.ready && d.series ? worksHTML(e, d) : ""}
+    </div>`; }).join("");
+  const gallery = galleries.parrots;
 
   // 视图切换：入口 / 某个板块的介绍 / 作品
   const artEntries = $("#artEntries"), artDetail = $("#artDetail"), artBack = $("#artBack");
@@ -520,7 +524,7 @@
   };
   $$(".acc-img").forEach((b) => b.addEventListener("click", (e) => {
     if (!b.closest(".acc-it").classList.contains("on")) return;
-    e.stopPropagation(); openLb(+b.dataset.gi, b);
+    e.stopPropagation(); openLb(+b.dataset.gi, b, galleries[b.dataset.set]);
   }));
   const evSet = C.test.evidence.map((e) => ({ src: `media/comi/ev-${e.img}.webp`, cap: `用户测试原始对话 · ${e.k}` }));
   $$(".vc-zoom").forEach((b) => b.addEventListener("click", () => openLb(+b.dataset.zi, b, vcSets[b.dataset.zset])));

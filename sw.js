@@ -1,6 +1,6 @@
 /* 离线缓存：首次在线打开后，整站（含视频）存进设备，断网也能演示。
    改了内容后把 VERSION 加 1，设备会自动更新缓存。 */
-const VERSION = "leona-v29";
+const VERSION = "leona-v30";
 const FILES = [
   "./", "index.html", "present.html", "manifest.webmanifest",
   "css/base.css", "css/site.css", "css/present.css",

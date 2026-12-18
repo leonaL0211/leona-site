@@ -364,9 +364,9 @@ window.SITE = {
       { id: "parrots", no: "01", kind: "原创 IP", title: "三只鹦鹉把生活烘焙成诗", en: "Life Poetry of Three Parrots",
         thumb: "media/parrots/cover-night.webp", ready: true },
       { id: "books", no: "02", kind: "出版绘本", title: "《超级游戏力》系列", en: "Picture Books",
-        thumb: null, ready: false },
+        thumb: "media/books/bath-thumb.webp", ready: true },
       { id: "chinadaily", no: "03", kind: "特约插画", title: "中国日报特约插画", en: "China Daily",
-        thumb: null, ready: false },
+        thumb: "media/cdaily/chenpi.webp", ready: true },
     ],
 
     parrots: {
@@ -425,11 +425,89 @@ window.SITE = {
       title: "《超级游戏力》系列绘本",
       line: "与导师联合主创《浴室里的奇妙舞会》《天线超人漫游记》。导师负责故事和排版，我负责角色设计、分镜和插画。",
       facts: ["安徽少年儿童出版社", "海外版权由美国圣智集团购买", "输出新加坡"],
+      // wide: 跨页横图，两列排；其余三列排
+      series: [
+        { en: "The Book", zh: "封面与实体书", desc: "《浴室里的奇妙舞会》封面、出版后的实体书和展览现场。",
+          images: [
+            { src: "media/books/bath-cover.webp", cap: "《浴室里的奇妙舞会》封面" },
+            { src: "media/books/books-photo.webp", cap: "实体书实拍" },
+            { src: "media/books/books-expo.webp", cap: "展览现场" },
+          ] },
+        { en: "Bath Time", zh: "故事开场", desc: "不想洗澡的小女孩，和一间慢慢活过来的浴室。", wide: true,
+          images: [
+            { src: "media/books/bath-03.webp", cap: "《浴室里的奇妙舞会》内页 · 不想洗澡" },
+            { src: "media/books/bath-04.webp", cap: "《浴室里的奇妙舞会》内页 · 走进浴室" },
+            { src: "media/books/bath-05.webp", cap: "《浴室里的奇妙舞会》内页 · 沐浴露企鹅" },
+            { src: "media/books/bath-06.webp", cap: "《浴室里的奇妙舞会》内页 · 冰山与海豹" },
+          ] },
+        { en: "Adventure", zh: "想象冒险", desc: "拖鞋变鳄鱼、浴球变海星，浴室里的东西各自去冒险。", wide: true,
+          images: [
+            { src: "media/books/bath-08.webp", cap: "《浴室里的奇妙舞会》内页 · 拖鞋鳄鱼" },
+            { src: "media/books/bath-09.webp", cap: "《浴室里的奇妙舞会》内页 · 海边山洞" },
+            { src: "media/books/bath-10.webp", cap: "《浴室里的奇妙舞会》内页 · 胡萝卜小屋" },
+            { src: "media/books/bath-13.webp", cap: "《浴室里的奇妙舞会》内页 · 太空小羊" },
+          ] },
+        { en: "The Ball", zh: "浴室舞会", desc: "大家回到浴室，泡泡里开起一场舞会。", wide: true,
+          images: [
+            { src: "media/books/bath-07.webp", cap: "《浴室里的奇妙舞会》内页 · 吹风机与花洒" },
+            { src: "media/books/bath-14.webp", cap: "《浴室里的奇妙舞会》内页 · 牙刷们" },
+            { src: "media/books/bath-15.webp", cap: "《浴室里的奇妙舞会》内页 · 浴室舞会" },
+            { src: "media/books/bath-16.webp", cap: "《浴室里的奇妙舞会》内页 · 泡泡" },
+          ] },
+        { en: "Cast", zh: "角色演员表", desc: "每个角色都来自浴室里的一件日用品：先画物件，再给它性格。", wide: true,
+          images: [
+            { src: "media/books/bath-17.webp", cap: "《浴室里的奇妙舞会》演员表 · 上" },
+            { src: "media/books/bath-18.webp", cap: "《浴室里的奇妙舞会》演员表 · 下" },
+          ] },
+        { en: "Antenna Hero", zh: "天线超人漫游记", desc: "系列第二本：封面与内页精选跨页。", wide: true,
+          images: [
+            { src: "media/books/antenna-cover.webp", cap: "《天线超人漫游记》封面" },
+            { src: "media/books/antenna-spreads.webp", cap: "《天线超人漫游记》内页精选跨页" },
+          ] },
+        { en: "Munch Monsters", zh: "味蕾奇遇记 · 角色", desc: "另一个绘本企划：主视觉、角色三视图、表情和手办雏形。", wide: true,
+          images: [
+            { src: "media/books/munch-1.webp", cap: "《味蕾奇遇记》主视觉" },
+            { src: "media/books/munch-2.webp", cap: "《味蕾奇遇记》角色三视图" },
+            { src: "media/books/munch-3.webp", cap: "《味蕾奇遇记》表情设计" },
+            { src: "media/books/munch-4.webp", cap: "《味蕾奇遇记》手办雏形" },
+          ] },
+        { en: "Story", zh: "味蕾奇遇记 · 叙事", desc: "绘本叙事内页，以及从草稿到成稿的迭代。", wide: true,
+          images: [
+            { src: "media/books/munch-5.webp", cap: "《味蕾奇遇记》绘本叙事内页" },
+            { src: "media/books/munch-6.webp", cap: "《味蕾奇遇记》迭代过程 · 草稿 → 成稿" },
+          ] },
+      ],
     },
     chinadaily: {
       title: "中国日报特约插画",
-      line: "药食同源系列插画。",
-      facts: [],
+      line: "为中国日报绘制的两组竖版插画：「中国智慧 · 药食同源」系列，把食材画进各自的风土和故事里；以及一组城市地标。",
+      facts: ["药食同源系列 · 6 张", "城市地标系列 · 3 张"],
+      series: [
+        { en: "Food as Medicine I", zh: "药食同源 · 一", desc: "银杏白果、陈皮、姜糖。",
+          images: [
+            { src: "media/cdaily/baiguo.webp", cap: "药食同源 · 银杏白果" },
+            { src: "media/cdaily/chenpi.webp", cap: "药食同源 · 陈皮" },
+            { src: "media/cdaily/jiangtang.webp", cap: "药食同源 · 姜糖" },
+          ] },
+        { en: "Food as Medicine II", zh: "药食同源 · 二", desc: "莲子、荔枝、椰子。",
+          images: [
+            { src: "media/cdaily/lianzi.webp", cap: "药食同源 · 莲子" },
+            { src: "media/cdaily/lizhi.webp", cap: "药食同源 · 荔枝" },
+            { src: "media/cdaily/yeqing.webp", cap: "药食同源 · 椰子" },
+          ] },
+        { en: "Process", zh: "创作过程", desc: "以「陈皮」为例：线稿 → 上色 → 成稿。",
+          images: [
+            { src: "media/cdaily/step-1.webp", cap: "创作过程 · 线稿" },
+            { src: "media/cdaily/step-2.webp", cap: "创作过程 · 上色" },
+            { src: "media/cdaily/step-3.webp", cap: "创作过程 · 成稿" },
+          ] },
+        { en: "Landmarks", zh: "城市地标", desc: "兰州中山桥、布达拉宫、雷峰塔。",
+          images: [
+            { src: "media/cdaily/lm-lanzhou.webp", cap: "城市地标 · 兰州中山桥" },
+            { src: "media/cdaily/lm-potala.webp", cap: "城市地标 · 布达拉宫" },
+            { src: "media/cdaily/lm-leifeng.webp", cap: "城市地标 · 雷峰塔" },
+          ] },
+      ],
     },
   },
 
