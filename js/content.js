@@ -478,6 +478,12 @@ window.SITE = {
           images: [
             { src: "media/books/munch-1.webp", cap: "《味蕾奇遇记》主视觉 · Munch Monsters" },
           ] },
+        { en: "Posters", zh: "角色海报", desc: "三款盲盒各一张海报：基础形态，和偷吃后的两种变身。",
+          images: [
+            { src: "media/books/munch-poster-1.webp", cap: "No.00 Midnight Snack · 午夜觅食 · 偷吃会变成小怪兽哦！" },
+            { src: "media/books/munch-poster-3.webp", cap: "Spice Burst · 火焰小怪兽 · 辣条吃多会上火哦！" },
+            { src: "media/books/munch-poster-2.webp", cap: "No.02 Frost Bite · 冰霜小怪物 · 冰的吃太快会冻坏哦！" },
+          ] },
         { en: "Character", zh: "角色设定", desc: "三视图、表情设计和手办雏形。",
           images: [
             { src: "media/books/munch-2.webp", cap: "《味蕾奇遇记》角色三视图" },
