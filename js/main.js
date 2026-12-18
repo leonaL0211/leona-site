@@ -221,7 +221,7 @@
     </section>`,
   ].join("");
   $("#cmStage").insertAdjacentHTML("beforeend", chapterHTML);
-  const cmCh = makeChapters($("#m-comi"), C.chapters, (i) => { const mini = $("#mini"); if (i === 0) mini.play().catch(() => {}); else mini.pause(); });
+  const cmCh = makeChapters($("#m-comi"), C.chapters, (i) => { const mini = $("#mini"); if (i === 0 && !$("#m-comi").hidden) mini.play().catch(() => {}); else mini.pause(); });
   // 浅色 / 深色界面切换
   $$(".cm-theme button").forEach((b) => b.addEventListener("click", () => {
     const t = b.dataset.theme;
@@ -633,9 +633,9 @@
   addEventListener("keydown", (e) => { if (e.key === "Escape" && current && !th.classList.contains("on")) dismiss(); });
 
   /* ---------- 小电脑 → 全屏放映 ---------- */
-  // 手机和平板用 720p 轻量版视频，加载更快
+  // 小屏幕预览用 0.5MB 静音小样（comi-film-preview.mp4）；全屏放映点开才加载，手机和平板用 720p 轻量版
   const small = matchMedia("(max-width: 1366px) and (pointer: coarse)").matches;
-  if (small) ["#mini", "#big"].forEach((id) => { const v = $(id); v.src = "media/comi-film-720.mp4"; v.load(); });
+  if (small) $("#big").src = "media/comi-film-720.mp4";
   const mini = $("#mini"), big = $("#big"), th = $("#theater"), box = $("#thBox"), screenEl = $("#screen");
   const rectOf = (el) => { const r = el.getBoundingClientRect(); return { left: r.left, top: r.top, width: r.width, height: r.height }; };
   const fullRect = () => {
@@ -645,6 +645,7 @@
   function openTheater() {
     const from = rectOf(screenEl);
     th.classList.add("on"); th.setAttribute("aria-hidden", "false");
+    mini.pause(); // 同时只放一个视频：避免两路解码、两路下载抢带宽
     // 必须在点击的同一时刻调用 play()，iOS 才允许带声音播放
     big.muted = false;
     if (big.readyState === 0) big.load();
@@ -659,7 +660,10 @@
   }
   function closeTheater() {
     big.pause();
-    const done = () => { th.classList.remove("on"); th.setAttribute("aria-hidden", "true"); };
+    const done = () => {
+      th.classList.remove("on"); th.setAttribute("aria-hidden", "true");
+      if (!$("#m-comi").hidden && !mini.closest("[hidden]")) mini.play().catch(() => {});
+    };
     if (window.gsap) {
       gsap.to(".th-close", { opacity: 0, duration: 0.2 });
       gsap.to(".th-bg", { opacity: 0, duration: 0.6, delay: 0.2 });
