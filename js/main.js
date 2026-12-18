@@ -135,7 +135,7 @@
       if (hasGsap && !instant && from !== i) {
         const dir = i > from ? 1 : -1;
         gsap.fromTo(el, { opacity: 0, x: 40 * dir }, { opacity: 1, x: 0, duration: 0.55, ease: "expo.out", clearProps: "transform" });
-        gsap.fromTo(el.querySelectorAll(".cm-card,.cm-flow li,.cm-phone,.cm-sig li,.cm-state,.cm-evi,.vc-a,.vc-emo figure,.vc-series figure,.vc-stk figure,.vc-flow li,.vc-acct,.vc-steps li"), { opacity: 0, y: 18 },
+        gsap.fromTo(el.querySelectorAll(".cm-card,.cm-flow li,.cm-phone,.cm-sig li,.cm-state,.cm-evi,.vc-a,.vc-emo figure,.vc-series figure,.vc-stk figure,.vc-flow li,.vc-acct,.vc-steps li,.br-work .cm-card,.br-flow li,.br-pages figure,.br-chats figure,.br-diy figure,.br-hand,.br-slot,.br-sum"), { opacity: 0, y: 18 },
           { opacity: 1, y: 0, duration: 0.6, ease: "expo.out", stagger: 0.04, delay: 0.08, clearProps: "transform" });
       }
       if (onGo) onGo(i, el, instant);
@@ -355,7 +355,77 @@
     if (!hasGsap) { el.textContent = t.toFixed(2); return; }
     const o = { v: 0 }; gsap.to(o, { v: t, duration: 1.5, ease: "expo.out", delay: 0.2, onUpdate: () => (el.textContent = o.v.toFixed(2)) });
   });
-  const vcCh = makeChapters($("#m-brand"), V.chapters, (i) => { if (i === 3) vcCount(); });
+  const vcCh = makeChapters($("#vcView"), V.chapters, (i) => { if (i === 3) vcCount(); });
+
+  /* ---------- 03 Brand Cases · 圣培露（主导执行）/ 巴黎水（参与策划） ---------- */
+  const bi = (n) => `media/brands/${n}.webp`;
+  const brZoom = (set, i, img, alt) => `<button class="vc-zoom" data-zset="${set}" data-zi="${i}" aria-label="放大查看：${esc(alt)}"><img src="${bi(img)}" alt="${esc(alt)}" loading="lazy"></button>`;
+  const SP = S.spellegrino, PR = S.perrier;
+  vcSets.brief = SP.brief.pages.map((p) => ({ src: bi(p.img), cap: `圣培露 Brief · ${p.k}（独立撰写）` }));
+  vcSets.chat = SP.chats.map((c) => ({ src: bi(c.img), cap: `达人沟通 · ${c.k}（已打码）` }));
+  vcSets.diy = [{ src: bi("pr-lamp"), cap: "活动创意示意 · 圣诞系列（团队素材）" },
+    ...PR.diy.map((d) => ({ src: bi(d.img), cap: `DIY 样品展示 · ${d.k}（团队素材）` })),
+    { src: bi("pr-hand"), cap: "DIY 样品展示 · 瓶身花环实物（团队素材）" }];
+  const leadTag = (c) => (c.lead === "lead" ? `<span class="br-lead">主导执行</span>` : `<span class="br-lead part">参与策划</span>`);
+  const brOverview = (c, brand, fig) => `<section class="cm-ch br-ov" data-ch="0">
+      <div class="br-ov-tx">
+        <div class="eyebrow">( 01 · ${esc(brand)} ) ${leadTag(c)}</div>
+        <h3 class="vc-h">${c.title}</h3>
+        <p class="br-sub">${esc(c.sub)}</p>
+        <div class="br-tags">${c.tags.map((t) => `<span>${esc(t)}</span>`).join("")}</div>
+        <p class="cm-lead">${esc(c.overview)}</p>
+      </div>
+      ${fig}
+    </section>`;
+  const workCards = (c) => `<div class="br-work n${c.work.length}">${c.work.map((w, i) => `<div class="cm-card"><span class="mono">0${i + 1}</span><b>${esc(w.k)}</b><p>${esc(w.t)}</p></div>`).join("")}</div>`;
+  const brSum = (c) => `<blockquote class="br-sum"><span class="mono">项目小结</span><p>${esc(c.summary)}</p></blockquote>`;
+  const brSlot = (k, t) => `<div class="br-slot"><span class="mono">素材位</span><b>${esc(k)}</b><i>${esc(t)}</i></div>`;
+
+  $("#spStage").innerHTML = [
+    brOverview(SP, "S.Pellegrino × Sam's Club",
+      `<figure class="br-fig">${brZoom("brief", 0, "sp-brief-1", "圣培露 Brief 封面")}<figcaption class="mono">Brief 封面 · 独立撰写与制作</figcaption></figure>`),
+    `<section class="cm-ch br-wk" data-ch="1">
+      ${cmHead("02", "我的工作 · 主导执行", `从达人接洽，<br>到<em>内容上线。</em>`)}
+      <ol class="br-flow">${SP.flow.map((f, i) => `<li><span class="mono">0${i + 1}</span>${esc(f)}</li>`).join("")}</ol>
+      ${workCards(SP)}
+      ${brSum(SP)}
+    </section>`,
+    `<section class="cm-ch br-bf" data-ch="2">
+      ${cmHead("03", "内容简报 · 独立撰写", `把品牌需求，<br>写成<em>能开拍</em>的要求。`)}
+      <p class="cm-lead">${esc(SP.brief.line)}</p>
+      <div class="br-pages">${SP.brief.pages.map((p, i) => `<figure>${brZoom("brief", i, p.img, "圣培露 Brief · " + p.k)}<figcaption><b>${esc(p.k)}</b><span>${esc(p.t)}</span></figcaption></figure>`).join("")}</div>
+    </section>`,
+    `<section class="cm-ch br-ct" data-ch="3">
+      <div class="br-ct-tx">
+        ${cmHead("04", "沟通与审核", `每一个问题，<br>都<em>有回应。</em>`)}
+        <p class="cm-lead">从发 Brief、解释合作方式，到审核达人交来的初稿、约定发布时间，沟通全程由我对接。</p>
+        <p class="br-note mono">${esc(SP.chatNote)}</p>
+        ${brSlot("已发布笔记", "待补充实际发布的达人笔记截图")}
+      </div>
+      <div class="br-chats">${SP.chats.map((c, i) => `<figure>${brZoom("chat", i, c.img, "达人沟通 · " + c.k)}<figcaption><b>${esc(c.k)}</b><span>${esc(c.t)}</span></figcaption></figure>`).join("")}</div>
+    </section>`,
+  ].join("");
+
+  $("#prStage").innerHTML = [
+    brOverview(PR, "Perrier · Christmas",
+      `<figure class="br-fig dark">${brZoom("diy", 0, "pr-lamp", "巴黎水圣诞系列 · 活动创意示意")}<figcaption class="mono">活动创意示意 · 团队素材</figcaption></figure>`),
+    `<section class="cm-ch br-idea" data-ch="1">
+      <div class="br-idea-tx">
+        ${cmHead("02", "创意思路", `瓶身，<br>就是<em>画布。</em>`)}
+        <p class="cm-lead">${esc(PR.idea)}</p>
+        <p class="br-note mono">图片为团队活动创意示意与 DIY 样品展示</p>
+      </div>
+      <div class="br-diy">${PR.diy.map((d, i) => `<figure>${brZoom("diy", i + 1, d.img, "DIY 样品展示 · " + d.k)}<figcaption>${esc(d.k)}</figcaption></figure>`).join("")}</div>
+      <figure class="br-hand">${brZoom("diy", PR.diy.length + 1, "pr-hand", "DIY 样品展示 · 瓶身花环实物")}<figcaption>瓶身花环 · 实物</figcaption></figure>
+    </section>`,
+    `<section class="cm-ch br-wk" data-ch="2">
+      ${cmHead("03", "我的工作 · 参与策划", `把一个想法，<br>变成<em>能寄出去</em>的素材。`)}
+      <div class="br-wk2">${workCards(PR)}${brSlot("达人发布内容", "待补充实际发布的达人笔记")}</div>
+      ${brSum(PR)}
+    </section>`,
+  ].join("");
+  const spCh = makeChapters($("#spView"), SP.chapters);
+  const prCh = makeChapters($("#prView"), PR.chapters);
 
   /* ---------- 03 入口：三张品牌卡叠放，点最前面那张 → 往下滑、叠回最后 ---------- */
   const bsCards = $("#bsCards"), bsBack = $("#bsBack"), bsView = $("#bsView"), vcView = $("#vcView");
@@ -411,15 +481,20 @@
     });
     el.addEventListener("keydown", (e) => { if ((e.key === "Enter" || e.key === " ") && e.target === el) { e.preventDefault(); bsCycle(); } });
   });
-  const bsShow = (caseView, instant) => {
-    bsView.hidden = caseView; vcView.hidden = !caseView; bsBack.hidden = !caseView;
-    const shown = caseView ? vcView : bsView;
+  // 案例视图：哪张卡的「查看案例」→ 打开对应的章节页
+  const caseViews = { vitacoco: [vcView, vcCh], spellegrino: [$("#spView"), spCh], perrier: [$("#prView"), prCh] };
+  const bsShow = (key, instant) => {
+    bsView.hidden = !!key; bsBack.hidden = !key;
+    Object.entries(caseViews).forEach(([k, v]) => (v[0].hidden = k !== key));
+    const shown = key ? caseViews[key][0] : bsView;
     if (hasGsap && !instant) gsap.fromTo(shown, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out", clearProps: "transform,opacity" });
-    if (caseView) vcCh.go(0, true);
+    if (key) caseViews[key][1].go(0, true);
   };
-  $$("button.bs-cta", bsCards).forEach((b) => b.addEventListener("click", (e) => { e.stopPropagation(); bsShow(true); }));
-  bsBack.addEventListener("click", () => bsShow(false));
-  const bsReset = () => { bsOrder = [0, 1, 2]; bsBusy = false; bsShow(false, true); bsPlace(true); };
+  $$("button.bs-cta", bsCards).forEach((b) => b.addEventListener("click", (e) => { e.stopPropagation(); bsShow(b.dataset.case); }));
+  bsBack.addEventListener("click", () => bsShow(null));
+  // 两项案例之外的日常工作：放在卡片旁的补充说明里
+  $(".bs-tx").insertAdjacentHTML("beforeend", `<div class="bs-sup"><b>${esc(S.brandSupport.t)}</b><p>${esc(S.brandSupport.d)}</p></div>`);
+  const bsReset = () => { bsOrder = [0, 1, 2]; bsBusy = false; bsShow(null, true); bsPlace(true); };
   bsReset();
 
   // 大图浏览
