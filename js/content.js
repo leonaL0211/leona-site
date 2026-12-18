@@ -10,7 +10,7 @@ window.SITE = {
   city: "Shanghai",
   year: "2027",
   email: "badyuanzi416@gmail.com",
-  portrait: "media/portrait.jpg", // TODO 换高清照片（建议 800×1000 以上）
+  portrait: "media/portrait-hd.webp", // 工牌照片 800×1000；media 是长期缓存，换图要换文件名
   presentFor: "DIY 品牌视觉 · 2026.12.22", // 演示模式封面右下角，换公司时改这里
 
   // 关于我（首页 About 区 & 演示模式第 2 页共用）
