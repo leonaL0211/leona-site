@@ -340,10 +340,10 @@ html.modal-open{overflow:hidden}
 .art-view[hidden]{display:none}
 
 /* 第一层：三个胶囊吊牌 */
-.ae{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(20px,4vh,44px);padding:24px;text-align:center}
+.ae{display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:clamp(14px,3vh,36px);padding:clamp(20px,4vh,40px) 24px;overflow-y:auto;text-align:center}
 .ae-head h2{font-size:clamp(26px,3vw,44px);font-weight:700;letter-spacing:-.03em;line-height:1.1;margin-top:10px}
 .pills{display:flex;justify-content:center;align-items:flex-start;gap:clamp(18px,4vw,64px)}
-.pill{display:flex;flex-direction:column;align-items:center;color:var(--white);width:clamp(100px,17vw,220px);transition:transform .45s var(--ease)}
+.pill{display:flex;flex-direction:column;align-items:center;color:var(--white);width:clamp(100px,min(17vw,23vh),220px);transition:transform .45s var(--ease)}
 .pill:nth-child(2){margin-top:clamp(18px,4vh,40px)}
 .pill-img{display:block;width:100%;aspect-ratio:.6;border-radius:999px;overflow:hidden;background:var(--blue-l);
   box-shadow:0 0 0 clamp(3px,.4vw,5px) rgba(255,255,255,.92),0 26px 40px -20px rgba(0,0,0,.6);transition:box-shadow .35s}
@@ -866,6 +866,10 @@ html.modal-open{overflow:hidden}
 .t-pink .bs-cta{background:var(--blue);color:var(--white)}
 .bs-cta:not(.off):hover{background:var(--pink);color:var(--blue);transform:translateY(-2px)}
 .bs-cta:not(.off):hover span{color:var(--blue)}
+.t-green .bs-cta{background:var(--pink);color:var(--blue)}
+.t-green .bs-cta span{color:var(--blue)}
+.t-green .bs-cta:not(.off):hover{background:var(--blue);color:var(--white)}
+.t-green .bs-cta:not(.off):hover span{color:var(--pink)}
 .bs-cta.off{background:transparent;border:1px dashed currentColor;color:inherit;opacity:.85;cursor:default}
 .bs-card:not(.front) .bs-cta{pointer-events:none}
 @media (max-width:820px){
