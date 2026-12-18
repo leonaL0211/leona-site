@@ -367,6 +367,8 @@ window.SITE = {
         thumb: "media/books/bath-thumb.webp", ready: true },
       { id: "chinadaily", no: "03", kind: "特约插画", title: "中国日报特约插画", en: "China Daily",
         thumb: "media/cdaily/chenpi.webp", ready: true },
+      { id: "munch", no: "04", kind: "IP 孵化", title: "味蕾奇遇记", en: "Munch Monsters",
+        thumb: "media/books/munch-thumb.webp", ready: true },
     ],
 
     parrots: {
@@ -464,14 +466,25 @@ window.SITE = {
             { src: "media/books/antenna-cover.webp", cap: "《天线超人漫游记》封面" },
             { src: "media/books/antenna-spreads.webp", cap: "《天线超人漫游记》内页精选跨页" },
           ] },
-        { en: "Munch Monsters", zh: "味蕾奇遇记 · 角色", desc: "另一个绘本企划：主视觉、角色三视图、表情和手办雏形。", wide: true,
+      ],
+    },
+    munch: {
+      title: "《味蕾奇遇记》",
+      en: "Munch Monsters · Designer Toy · Original IP",
+      line: "从零孵化的原创 IP：打开冰箱找吃的小女孩，吃了辣条变成小火怪，吃了冰淇淋变成小冰怪。从角色设定、表情、三视图，到绘本叙事和手办雏形。",
+      facts: ["原创 IP", "盲盒 · 设计师玩具", "角色设定 · 绘本叙事"],
+      series: [
+        { en: "Key Visual", zh: "主视觉", desc: "No.00 打开冰箱的小女孩，No.01 小火怪，No.02 小冰怪。", wide: true,
           images: [
-            { src: "media/books/munch-1.webp", cap: "《味蕾奇遇记》主视觉" },
+            { src: "media/books/munch-1.webp", cap: "《味蕾奇遇记》主视觉 · Munch Monsters" },
+          ] },
+        { en: "Character", zh: "角色设定", desc: "三视图、表情设计和手办雏形。",
+          images: [
             { src: "media/books/munch-2.webp", cap: "《味蕾奇遇记》角色三视图" },
             { src: "media/books/munch-3.webp", cap: "《味蕾奇遇记》表情设计" },
             { src: "media/books/munch-4.webp", cap: "《味蕾奇遇记》手办雏形" },
           ] },
-        { en: "Story", zh: "味蕾奇遇记 · 叙事", desc: "绘本叙事内页，以及从草稿到成稿的迭代。", wide: true,
+        { en: "Story", zh: "叙事与迭代", desc: "绘本叙事内页，以及从草稿到成稿的迭代。", wide: true,
           images: [
             { src: "media/books/munch-5.webp", cap: "《味蕾奇遇记》绘本叙事内页" },
             { src: "media/books/munch-6.webp", cap: "《味蕾奇遇记》迭代过程 · 草稿 → 成稿" },

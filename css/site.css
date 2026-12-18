@@ -344,7 +344,7 @@ html.modal-open{overflow:hidden}
 .ae-head h2{font-size:clamp(26px,3vw,44px);font-weight:700;letter-spacing:-.03em;line-height:1.1;margin-top:10px}
 .pills{display:flex;justify-content:center;align-items:flex-start;gap:clamp(18px,4vw,64px)}
 .pill{display:flex;flex-direction:column;align-items:center;color:var(--white);width:clamp(100px,min(17vw,23vh),220px);transition:transform .45s var(--ease)}
-.pill:nth-child(2){margin-top:clamp(18px,4vh,40px)}
+.pill:nth-child(2),.pill:nth-child(4){margin-top:clamp(18px,4vh,40px)}
 .pill-img{display:block;width:100%;aspect-ratio:.6;border-radius:999px;overflow:hidden;background:var(--blue-l);
   box-shadow:0 0 0 clamp(3px,.4vw,5px) rgba(255,255,255,.92),0 26px 40px -20px rgba(0,0,0,.6);transition:box-shadow .35s}
 .pill-img img{width:100%;height:100%;object-fit:cover;object-position:50% 58%;transition:transform .7s var(--ease)}
@@ -959,3 +959,9 @@ html.modal-open{overflow:hidden}
 
 /* ---------- 插画手风琴：跨页横图两列排 ---------- */
 .acc-it.wide .acc-imgs{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;grid-auto-rows:minmax(0,1fr)}
+.acc-it.wide .acc-img:only-child{grid-column:1/-1}
+@media (max-width:820px){
+  .pills{flex-wrap:wrap;gap:20px 18px}
+  .pill{width:clamp(110px,36vw,170px)}
+  .pill:nth-child(2),.pill:nth-child(4){margin-top:0}
+}
