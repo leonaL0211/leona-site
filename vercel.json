@@ -20,14 +20,21 @@
       ]
     }
   ],
-  "rewrites": [
+  "redirects": [
     {
       "source": "/present",
-      "destination": "/present.html"
+      "destination": "/",
+      "permanent": false
     },
     {
       "source": "/p",
-      "destination": "/present.html"
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/present.html",
+      "destination": "/",
+      "permanent": false
     }
   ]
 }

@@ -11,7 +11,6 @@ window.SITE = {
   year: "2027",
   email: "badyuanzi416@gmail.com",
   portrait: "media/portrait-hd.webp", // 工牌照片 800×1000；media 是长期缓存，换图要换文件名
-  presentFor: "DIY 品牌视觉 · 2026.12.22", // 演示模式封面右下角，换公司时改这里
 
   // 关于我（首页 About 区 & 演示模式第 2 页共用）
   about: {
@@ -539,75 +538,4 @@ window.SITE = {
       ],
     },
   },
-
-  /* ----------------------------------------------------------
-     面试演示模式（present.html）页序
-     type: cover | statement | story | video | stats | case | grid | end
-     ---------------------------------------------------------- */
-  slides: [
-    {
-      type: "cover",
-    },
-    {
-      type: "statement",
-      kicker: "About",
-      title: "Creative by nature. Strategic by practice.",
-      body: "在捷成消费品做 Vita Coco、巴黎水与圣培露的品牌内容与视觉；业余经营原创 IP《三只鹦鹉的生活诗》，联合主创两本绘本，也用 AI 独立做出了 COMI。",
-    },
-    {
-      type: "story",
-      kicker: "我也是 DIY 用户",
-      title: "一台为作品集配的电脑",
-      points: [
-        "小白起步：让 AI 按预算推荐配置，二手配齐",
-        "华硕 B460M + i5-10400F + RTX 3060",
-        "BIOS 识别不到固态 → 退换致态 → 学会拆塔式散热器",
-        "笔记本电池、导热片也是自己换的",
-      ],
-      image: null, // TODO 自己电脑的照片（可选）
-    },
-    {
-      type: "video",
-      kicker: "01 · COMI",
-      title: "换个模型，接着聊。",
-      src: "media/comi-film.mp4",
-      poster: "media/comi-film-poster.jpg",
-    },
-    {
-      type: "case",
-      kicker: "01 · COMI",
-      title: "把“记忆”做成看得见的结构",
-      image: "media/comi-layers.jpg",
-      points: ["对话 / 记忆 / 上下文 / 模型 分层示意", "从扁平陪伴感，到玻璃质感的发布片语言", "TODO 补一条"],
-    },
-    {
-      type: "stats",
-      kicker: "02 · Vita Coco",
-      title: "一条职场视频的数据",
-    },
-    {
-      type: "case",
-      kicker: "02 · 小椰子",
-      title: "TODO 小椰子 IP",
-      image: null,
-      points: ["从品牌视觉元素提炼角色", "人设与比例规范", "科普动画 · 9 款动态表情 · 桌宠原型"],
-    },
-    {
-      type: "case",
-      kicker: "03 · Perrier × S.Pellegrino",
-      title: "TODO",
-      image: null,
-      points: ["10 位垂类达人筛选与合作", "天猫专供组合装视觉", "山姆渠道搭配售卖"],
-    },
-    {
-      type: "grid",
-      kicker: "04 · 三只鹦鹉的生活诗",
-      title: "把日常，画成能生长的角色。",
-      images: ["media/parrots/id-moli.webp", "media/parrots/poem-2.webp", "media/parrots/night-2.webp", "media/parrots/parfum-1.webp"],
-    },
-    {
-      type: "end",
-      title: "谢谢",
-    },
-  ],
 };
