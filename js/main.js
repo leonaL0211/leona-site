@@ -139,7 +139,7 @@
       if (hasGsap && !instant && from !== i) {
         const dir = i > from ? 1 : -1;
         gsap.fromTo(el, { opacity: 0, x: 40 * dir }, { opacity: 1, x: 0, duration: 0.55, ease: "expo.out", clearProps: "transform" });
-        gsap.fromTo(el.querySelectorAll(".cm-card,.cm-flow li,.cm-phone,.cm-sig li,.cm-state,.cm-evi,.vc-a,.vc-emo figure,.vc-series figure,.vc-stk figure,.vc-flow li,.vc-acct,.vc-steps li,.br-work .cm-card,.br-flow li,.br-pages figure,.br-chats figure,.br-diy figure,.br-hand,.br-slot,.br-sum"), { opacity: 0, y: 18 },
+        gsap.fromTo(el.querySelectorAll(".cm-card,.cm-flow li,.cm-phone,.cm-sig li,.cm-state,.cm-evi,.vc-a,.vc-emo figure,.vc-series figure,.vc-stk figure,.vc-flow li,.vc-acct,.vc-steps li,.br-work .cm-card,.br-flow li,.br-pages figure,.br-chats figure,.br-diy figure,.br-hand,.br-post,.br-tuts figure,.br-slot,.br-sum"), { opacity: 0, y: 18 },
           { opacity: 1, y: 0, duration: 0.6, ease: "expo.out", stagger: 0.04, delay: 0.08, clearProps: "transform" });
       }
       if (onGo) onGo(i, el, instant);
@@ -370,6 +370,8 @@
   vcSets.diy = [{ src: bi("pr-lamp"), cap: "活动创意示意 · 圣诞系列（团队素材）" },
     ...PR.diy.map((d) => ({ src: bi(d.img), cap: `DIY 样品展示 · ${d.k}（团队素材）` })),
     { src: bi("pr-hand"), cap: "DIY 样品展示 · 瓶身花环实物（团队素材）" }];
+  vcSets.launch = [{ src: bi(PR.launch.post.img), cap: `${PR.launch.post.k}（品牌官方发布）` },
+    ...PR.launch.tuts.map((t) => ({ src: bi(t.img), cap: `官方教程 · ${t.k}` }))];
   const leadTag = (c) => (c.lead === "lead" ? `<span class="br-lead">主导执行</span>` : `<span class="br-lead part">参与策划</span>`);
   const brOverview = (c, brand, fig) => `<section class="cm-ch br-ov" data-ch="0">
       <div class="br-ov-tx">
@@ -422,8 +424,16 @@
       <div class="br-diy">${PR.diy.map((d, i) => `<figure>${brZoom("diy", i + 1, d.img, "DIY 样品展示 · " + d.k)}<figcaption>${esc(d.k)}</figcaption></figure>`).join("")}</div>
       <figure class="br-hand">${brZoom("diy", PR.diy.length + 1, "pr-hand", "DIY 样品展示 · 瓶身花环实物")}<figcaption>瓶身花环 · 实物</figcaption></figure>
     </section>`,
-    `<section class="cm-ch br-wk" data-ch="2">
-      ${cmHead("03", "我的工作 · 参与策划", `把一个想法，<br>变成<em>能寄出去</em>的素材。`)}
+    `<section class="cm-ch br-lc" data-ch="2">
+      <div class="br-lc-tx">
+        ${cmHead("03", "活动落地 · 官方发布", `从一个创意，<br>到<em>官方教程。</em>`)}
+        <p class="cm-lead">${esc(PR.launch.line)}</p>
+        <figure class="br-post">${brZoom("launch", 0, PR.launch.post.img, PR.launch.post.k)}<figcaption class="mono">${esc(PR.launch.note)}</figcaption></figure>
+      </div>
+      <div class="br-tuts">${PR.launch.tuts.map((t, i) => `<figure>${brZoom("launch", i + 1, t.img, "官方教程 · " + t.k)}<figcaption><b>${esc(t.k)}</b><span>${esc(t.t)}</span></figcaption></figure>`).join("")}</div>
+    </section>`,
+    `<section class="cm-ch br-wk" data-ch="3">
+      ${cmHead("04", "我的工作 · 参与策划", `把一个想法，<br>变成<em>能寄出去</em>的素材。`)}
       <div class="br-wk2">${workCards(PR)}${brSlot("达人发布内容", "待补充实际发布的达人笔记")}</div>
       ${brSum(PR)}
     </section>`,
