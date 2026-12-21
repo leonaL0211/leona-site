@@ -796,6 +796,11 @@ html.modal-open{overflow:hidden}
 .vc-fans b{display:block;font-size:clamp(20px,2vw,28px);color:inherit;letter-spacing:-.03em}
 .vc-acct.sub .vc-fans b{color:var(--white)}
 .vc-thumbs{display:flex;gap:10px;flex:none;height:clamp(150px,30vh,250px)}
+.vc-prof{margin:2px 0 4px}
+.vc-prof .vc-zoom{height:clamp(96px,17vh,140px);border-radius:10px;box-shadow:0 0 0 1px rgba(9,49,141,.12)}
+.vc-prof.p0 .vc-zoom img{object-position:0 46%}
+.vc-prof.p1 .vc-zoom img{object-position:0 8%}
+.vc-acct.sub .vc-prof .vc-zoom{border:2px solid rgba(255,255,255,.5);box-shadow:none}
 .vc-thumbs .vc-zoom{aspect-ratio:1206/2622;width:auto;border-radius:10px;border:2px solid rgba(255,255,255,.5)}
 .vc-thumbs .vc-zoom img{object-position:top}
 .vc-growth{display:flex;align-items:center;gap:clamp(14px,2.6vw,40px);flex-wrap:wrap;border-top:1px solid var(--line);padding-top:clamp(10px,1.8vh,16px)}

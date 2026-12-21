@@ -285,6 +285,7 @@
   const vcSets = {
     emo: V.ip.emo.map((e) => ({ src: ci(e.img), cap: `小椰子 · ${e.cap}` })),
     sys: [...VS.series.map((s) => ({ src: ci(s.img), cap: `职场人格测试 · ${s.k}` })), ...VS.stickers.map((s) => ({ src: ci(s.img), cap: `表情包 · ${s.k}` }))],
+    prof: V.accounts.map((a) => ({ src: ci(a.prof), cap: `${a.name} · 小红书主页（截图时数据）` })),
     vid: [{ src: ci(VH.img), cap: "小号爆款笔记 · 同事请假 × 电脑密码" }, ...V.accounts[1].videos.map((v) => ({ src: ci(v), cap: "小号笔记 · 小椰子出镜" }))],
     cr: VC.cases.map((c) => ({ src: ci(c.img), cap: `创作者视角 · ${c.k}` })),
   };
@@ -332,10 +333,11 @@
     // 05 双账号
     `<section class="cm-ch vc-acc" data-ch="4">
       ${cmHead("05", "账号矩阵", `官方号承接品牌表达，<br>小号<em>验证内容方向。</em>`)}
-      <div class="vc-accs">${V.accounts.map((a) => `<div class="vc-acct${a.videos ? " sub" : ""}">
-        <div class="vc-acct-tx"><span class="eyebrow">${esc(a.k)}</span><b class="vc-an">${esc(a.name)}</b><span class="vc-ar">${esc(a.role)}</span>
-          <ul>${a.pts.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>
-          <div class="vc-fans"><span><b class="mono">${esc(a.fans)}</b>粉丝</span><span><b class="mono">${esc(a.likes)}</b>获赞与收藏</span></div></div>
+      <div class="vc-accs">${V.accounts.map((a, ai) => `<div class="vc-acct${a.videos ? " sub" : ""}">
+        <div class="vc-acct-tx"><span class="eyebrow">${esc(a.k)}</span>
+          <figure class="vc-prof p${ai}">${zoomBtn("prof", ai, a.prof, a.name + " 小红书主页 · " + a.fans + " 粉丝 · " + a.likes + " 获赞与收藏")}</figure>
+          <span class="vc-ar">${esc(a.role)}</span>
+          <ul>${a.pts.map((p) => `<li>${esc(p)}</li>`).join("")}</ul></div>
         ${a.videos ? `<div class="vc-thumbs">${a.videos.map((v, i) => zoomBtn("vid", i + 1, v, "小号笔记截图")).join("")}</div>` : ""}
       </div>`).join("")}</div>
       <div class="vc-growth"><span class="vc-k">接手后小号整体表现 · 环比</span>${V.growth.map((g) => `<div><span>${esc(g.k)}</span><b class="mono">${esc(g.v)}</b><i class="mono">${esc(g.d)}</i></div>`).join("")}</div>

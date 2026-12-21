@@ -277,8 +277,8 @@ window.SITE = {
       src: "数据来源：小红书单条笔记后台（截图时累计）",
     },
     accounts: [
-      { k: "官方账号 · Official", name: "VITACOCO", role: "承接品牌表达", pts: ["品牌内容输出", "Global 内容本地化", "官方语气与视觉统一"], fans: "4,530", likes: "1.9 万" },
-      { k: "小号 · Sub-account", name: "奥黛丽 Co 本", role: "验证内容方向", pts: ["热点内容测试", "打工人语境", "IP / 创意内容实验"], fans: "365", likes: "1.5 万", videos: ["v-attitude", "v-third"] },
+      { k: "官方账号 · Official", name: "VITACOCO", role: "承接品牌表达", pts: ["品牌内容输出", "Global 内容本地化", "官方语气与视觉统一"], fans: "5,221", likes: "2 万", prof: "acct-official" },
+      { k: "小号 · Sub-account", name: "奥黛丽 Co 本", role: "验证内容方向", pts: ["热点内容测试", "打工人语境", "IP / 创意内容实验"], fans: "360", likes: "1.5 万", prof: "acct-sub", videos: ["v-attitude", "v-third"] },
     ],
     growth: [
       { k: "曝光数", v: "330.2 万", d: "+11316%" },
