@@ -174,7 +174,6 @@
 .fan.f2 i{animation-duration:1.9s}.fan.f3 i{animation-duration:1.4s}
 @keyframes spin{to{transform:rotate(360deg)}}
 .gpu{position:absolute;left:8%;right:8%;top:50%;height:10%;border-radius:3px;background:linear-gradient(90deg,#f3f5fa,#cfd6e6);box-shadow:0 4px 10px rgba(0,0,0,.35),inset 0 -2px 0 var(--pink);display:flex;align-items:center;justify-content:flex-end;padding-right:6%;z-index:1}
-.gpu b{font-size:clamp(7px,.7vw,10px);letter-spacing:.12em;color:var(--blue)}
 .tower .io{height:16px;display:flex;align-items:center;gap:6px;padding:0 6px}
 .tower .io span{width:14px;height:4px;border-radius:2px;background:#dfe5f2}
 .tower .io .led{width:8px;height:8px;border-radius:50%;background:var(--pink);box-shadow:0 0 8px var(--pink)}
