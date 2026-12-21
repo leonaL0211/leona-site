@@ -226,13 +226,9 @@
 .rv{opacity:0;transform:translateY(28px)}
 
 /* ---------- Responsive ---------- */
-/* 笔记本常见宽度（含系统缩放 125%/150%）下，图例放到洞洞板上方，给挂件留足宽度 */
-@media (max-width:1320px){
-  .board-wrap{grid-template-columns:1fr}
-  .legend{flex-direction:row;flex-wrap:wrap}
-  .legend > *{flex:1 1 200px}
-  .legend .claim{flex-basis:100%}
-}
+/* 笔记本常见宽度（含系统缩放 125%/150%）：整块洞洞板按比例缩小，布局和大屏一致，挂件不再被挤窄 */
+@media (min-width:1101px) and (max-width:1400px){ .board-wrap{zoom:.9} }
+@media (min-width:1101px) and (max-width:1220px){ .board-wrap{zoom:.8} }
 @media (max-width:1100px){
   .pf-grid{grid-template-columns:1fr 1fr}
   .pf-grid .pf-col:first-child{grid-column:1/-1}
@@ -975,6 +971,6 @@ html.modal-open{overflow:hidden}
 }
 
 /* 窄屏桌面：信封挂件变窄时，标题下移，避开右上角邮票 */
-@media (min-width:821px) and (max-width:1100px){
+@media (min-width:821px) and (max-width:1600px){
   .k-mail .tt{margin-top:26px}
 }
