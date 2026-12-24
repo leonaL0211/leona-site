@@ -565,7 +565,9 @@
     <div><div class="t">${esc(L.title)}</div><div class="sub">${esc(L.sub)}</div></div>
     <div><h4>Board Legend</h4><ul>${S.board.map((b) => `<li><span><b>${b.no}</b>${kinds[b.kind]}</span><span>${esc(b.title)}</span></li>`).join("")}</ul></div>
     <div><h4>Object Interface</h4><ul><li><span>→ Hover</span><span>晃一晃</span></li><li><span>→ Click</span><span>打开浮窗</span></li></ul></div>
-    <div class="claim">${L.claim.join("<br>")}</div>`;
+    <div class="claim">${L.claim.join("<br>")}</div>
+    <div class="lg-qr"><h4>${esc(L.connect)}</h4><div>${L.qr.map((q, i) => `<button type="button" data-qr="${i}" aria-label="放大${esc(q.k)}二维码"><img src="${esc(q.src)}" alt="${esc(q.k)}二维码" width="100" height="100"><span>${esc(q.k)}</span></button>`).join("")}</div></div>`;
+  $$("[data-qr]").forEach((b) => b.addEventListener("click", () => openLb(+b.dataset.qr, b, L.qr)));
   const keySvg = `<svg class="key" viewBox="0 0 40 110" aria-hidden="true"><defs><linearGradient id="kg" x1="0" x2="1"><stop offset="0" stop-color="#9aa2b4"/><stop offset=".5" stop-color="#eef1f6"/><stop offset="1" stop-color="#9aa2b4"/></linearGradient></defs><circle cx="20" cy="18" r="15" fill="url(#kg)"/><circle cx="20" cy="14" r="5" fill="#06225F"/><path d="M15 32h10v60l-5 8-5-8z" fill="url(#kg)"/><path d="M25 62h7v6h-7zM25 74h5v6h-5z" fill="url(#kg)"/></svg>`;
   const head = (b) => `<div class="no">${b.no}</div><div class="tt">${esc(b.title)}</div><div class="zh">${esc(b.zh)}</div>`;
   const obj = {

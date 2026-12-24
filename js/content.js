@@ -68,7 +68,12 @@ window.SITE = {
     { kind: "oval", no: "04", title: "Illustration", zh: "插画 · 出版 · 原创 IP", href: "#art", chips: ["原创 IP", "绘本", "包装", "商业插画"] },
     { kind: "mail", no: "05", title: "Contact", zh: "带走名片", href: "#contact" },
   ],
-  legend: { title: "Leona Liu Portfolio", sub: "Where brand meets AI.", claim: ["Brands,", "Stories", "& <em>AI visuals.</em>"] },
+  legend: { title: "Leona Liu Portfolio", sub: "Where brand meets AI.", claim: ["Brands,", "Stories", "& <em>AI visuals.</em>"],
+    connect: "Connect & Follow",
+    qr: [
+      { k: "微信", src: "media/wechat-qr.webp", cap: "微信扫一扫 · 加我好友" },
+      { k: "小红书", src: "media/xhs-qr.webp", cap: "小红书扫一扫 · 关注我" },
+    ] },
 
   // 作品索引（首页列表 & 详情）
   projects: [

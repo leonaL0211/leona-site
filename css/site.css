@@ -81,7 +81,7 @@
 .board{min-height:100vh;min-height:100svh;padding:clamp(90px,10vh,120px) var(--pad) clamp(40px,6vh,70px);display:flex;flex-direction:column;justify-content:center}
 .board .head{display:flex;justify-content:space-between;border-bottom:1px solid var(--blue);padding-bottom:12px;margin-bottom:22px}
 .board-wrap{display:grid;grid-template-columns:minmax(220px,260px) 1fr;gap:14px}
-.legend{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:22px 20px;display:flex;flex-direction:column;gap:22px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;box-shadow:0 10px 30px -18px rgba(6,34,95,.4)}
+.legend{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:16px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;box-shadow:0 10px 30px -18px rgba(6,34,95,.4)}
 .legend .t{font-size:13px;font-weight:600;letter-spacing:.08em}
 .legend .sub{color:var(--ink-2);margin-top:4px}
 .legend h4{font-size:11px;font-weight:600;letter-spacing:.1em;border-top:1px solid var(--line);padding-top:12px;margin-bottom:8px;position:relative}
@@ -90,6 +90,11 @@
 .legend li b{font-weight:600;margin-right:8px}
 .legend .claim{margin-top:auto;font-size:clamp(22px,2vw,30px);font-weight:700;line-height:1;letter-spacing:-.02em;text-transform:none}
 .legend .claim em{font-style:italic;font-weight:500;color:var(--pink-d)}
+.lg-qr > div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.lg-qr button{display:flex;flex-direction:column;align-items:center;gap:5px;color:var(--blue);cursor:zoom-in}
+.lg-qr img{display:block;width:100%;height:auto;aspect-ratio:1;background:#fff;border:1px solid var(--line);border-radius:10px;padding:5px;transition:border-color .2s,transform .3s var(--ease)}
+.lg-qr button:hover img{border-color:var(--pink);transform:translateY(-2px)}
+.lg-qr span{font-size:12px;font-weight:600;letter-spacing:.04em}
 
 .pegs{position:relative;border-radius:18px;padding:30px 26px 46px;background:
   radial-gradient(circle at center,var(--blue-d) 0 4px,transparent 4.6px) 13px 13px/30px 30px,
@@ -233,7 +238,8 @@
   .board-wrap{grid-template-columns:1fr}
   .legend{flex-direction:row;flex-wrap:wrap}
   .legend > *{flex:1 1 200px}
-  .legend .claim{flex-basis:100%}
+  .legend .claim{flex:1 1 300px}
+  .legend .lg-qr{flex:0 0 232px}
 }
 @media (max-width:820px){
   .pf-head,.case .top,.about,.pf-bio{grid-template-columns:minmax(0,1fr)}
@@ -250,7 +256,8 @@
   .pegs{grid-template-columns:1fr 1fr;gap:28px 14px;padding:26px 14px 36px;border-width:7px}
   .k-frame{grid-column:1/-1;order:-1}
   .k-key,.k-id,.k-oval,.k-note,.k-mail{margin-top:0}
-  .legend > *:not(.claim):not(:first-child){display:none}
+  .legend > *:not(.claim):not(.lg-qr):not(:first-child){display:none}
+  .legend .claim{flex:1 1 160px}
 }
 
 /* ---------- 挂件浮窗 ---------- */
@@ -426,6 +433,7 @@ html.modal-open{overflow:hidden}
 .lb-bg{position:absolute;inset:0;background:rgba(6,18,46,.93)}
 .lb-fig{position:relative;display:flex;flex-direction:column;align-items:center;gap:14px;pointer-events:none}
 .lb-fig img{max-width:min(84vw,1200px);max-height:calc(100vh - 150px);max-height:calc(100svh - 150px);width:auto;height:auto;object-fit:contain}
+.lb-fig img[src*="-qr."]{box-sizing:content-box;width:min(64vw,52vh,420px);background:#fff;padding:28px;border-radius:24px}
 .lb-fig figcaption{display:flex;gap:18px;align-items:baseline;color:var(--white);font-size:14px;padding:0 20px;text-align:center}
 .lb-fig figcaption .mono{color:var(--pink);font-size:12px;white-space:nowrap}
 .lb-nav{position:absolute;top:50%;width:52px;height:52px;margin-top:-26px;border-radius:50%;border:1px solid rgba(255,255,255,.5);color:var(--white);background:rgba(6,34,95,.5);font-size:18px;transition:background .2s,color .2s}
