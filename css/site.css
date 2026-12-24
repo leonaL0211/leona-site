@@ -1041,8 +1041,19 @@ html.modal-open{overflow:hidden}
 /* Vita Coco 概览：矮窗口下，右侧小椰子图不撑高第一行，只跟着左侧文字的高度走 */
 @media (min-width:821px){ .vc-ov .vc-hero{contain:size} }
 
-/* ---------- 洞洞板布局：三列，大小错落。左：钥匙 + 椭圆牌；中：COMI 主角；右：品牌证件 + 信封 ---------- */
-@media (min-width:821px){
+/* ---------- 左栏缩短：洞洞板跟着变矮，下半截不留大片空白（只管大屏的左右两栏排法） ---------- */
+@media (min-width:1101px){
+  .legend{gap:12px;padding:18px 20px 16px}
+  .legend > :has(+ .claim){display:none}   /* 操作提示与右上角的"晃一晃 · 点击打开浮窗"重复 */
+  .legend h4{padding-top:10px;margin-bottom:5px}
+  .legend li{padding:3px 0}
+  .lg-qr > div{gap:16px;padding:0 6px}
+  .lg-qr button{gap:3px}
+  .pegs{min-height:0;padding-top:42px;padding-bottom:34px}
+}
+
+/* ---------- iPad 竖屏专用：五个挂件排一行会挤坏，改三列。左：钥匙 + 椭圆牌；中：COMI 主角；右：品牌证件 + 信封 ---------- */
+@media (min-width:821px) and (max-width:1000px){
   .pegs{grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr) minmax(0,1.2fr);grid-template-rows:auto 1fr;grid-template-areas:"key frame id" "oval frame mail";gap:18px clamp(18px,3%,44px);padding:30px clamp(20px,3%,40px) 30px}
   .k-key{grid-area:key;justify-self:start;margin:10px 0 0 24px}
   .k-key .obj{height:176px;padding-bottom:14px}
