@@ -567,7 +567,76 @@
     <div><h4>Object Interface</h4><ul><li><span>→ Hover</span><span>晃一晃</span></li><li><span>→ Click</span><span>打开浮窗</span></li></ul></div>
     <div class="claim">${L.claim.join("<br>")}</div>
     <div class="lg-qr"><h4>${esc(L.connect)}</h4><div>${L.qr.map((q, i) => `<button type="button" data-qr="${i}" aria-label="放大${esc(q.k)}二维码"><img src="${esc(q.src)}" alt="${esc(q.k)}二维码" width="100" height="100"><span>${esc(q.k)}</span></button>`).join("")}</div></div>`;
-  $$("[data-qr]").forEach((b) => b.addEventListener("click", () => openLb(+b.dataset.qr, b, L.qr)));
+  /* ---------- 二维码卡片：从小码的位置飞出来，翻面放大；关闭时原路翻回去 ---------- */
+  const qc = $("#qc"), qcCard = $("#qcCard"), qrBtns = $$("[data-qr]");
+  let qi = 0, qOpen = false, qBusy = false;
+  L.qr.forEach((q) => { const im = new Image(); im.src = q.src; });
+  const qcFill = (i) => {
+    qi = i;
+    const q = L.qr[i], o = L.qr[(i + 1) % L.qr.length];
+    $("#qcName").textContent = q.k; $("#qcCap").textContent = q.cap;
+    $("#qcImg").src = q.src; $("#qcImg").alt = q.k + "二维码";
+    $("#qcNo").textContent = `0${i + 1} / 0${L.qr.length}`;
+    $("#qcTurn").textContent = `↻ 翻到${o.k}`;
+    qrBtns.forEach((b, k) => b.classList.toggle("out", k === i));   // 小码被"拿走"，原位留空
+  };
+  // 卡片缩回小码那么大时，相对屏幕中心的位移和比例
+  const qcFrom = () => {
+    const r = $("img", qrBtns[qi]).getBoundingClientRect();
+    return { x: r.left + r.width / 2 - document.documentElement.clientWidth / 2, y: r.top + r.height / 2 - innerHeight / 2, scale: r.width / qcCard.offsetWidth };
+  };
+  const openQc = (i) => {
+    if (qOpen) return;
+    qOpen = true; qcFill(i);
+    qc.classList.add("on"); qc.setAttribute("aria-hidden", "false");
+    if (lenis) lenis.stop();
+    $("#qcTurn").focus({ preventScroll: true });
+    if (!hasGsap) return;
+    qBusy = true;
+    gsap.killTweensOf([qcCard, ".qc-bg", ".qc-close"]);
+    gsap.fromTo(".qc-bg", { opacity: 0 }, { opacity: 1, duration: 0.6 });
+    gsap.fromTo(".qc-close", { opacity: 0 }, { opacity: 1, duration: 0.3, delay: 0.7 });
+    gsap.timeline({ onComplete: () => { qBusy = false; } })
+      .fromTo(qcCard, { ...qcFrom(), rotationY: -180, rotationZ: -8, transformPerspective: 1400 }, { x: 0, y: 0, scale: 1.04, rotationY: 0, rotationZ: 0, duration: 0.95, ease: "power3.inOut" })
+      .to(qcCard, { scale: 1, duration: 0.3, ease: "power2.out" });
+  };
+  const closeQc = () => {
+    if (!qOpen || qBusy) return;
+    const done = () => {
+      qc.classList.remove("on"); qc.setAttribute("aria-hidden", "true");
+      qrBtns.forEach((b) => b.classList.remove("out"));
+      if (lenis) lenis.start();
+      qOpen = qBusy = false;
+      qrBtns[qi].focus({ preventScroll: true });
+    };
+    if (!hasGsap) return done();
+    qBusy = true;
+    gsap.to(".qc-close", { opacity: 0, duration: 0.2 });
+    gsap.to(".qc-bg", { opacity: 0, duration: 0.5, delay: 0.2 });
+    gsap.to(qcCard, { ...qcFrom(), rotationY: -180, rotationZ: -8, duration: 0.7, ease: "power3.inOut", onComplete: done });
+  };
+  // 微信 ⇄ 小红书：转到侧面看不见的一瞬间换内容
+  const turnQc = () => {
+    if (!qOpen || qBusy) return;
+    const n = (qi + 1) % L.qr.length;
+    if (!hasGsap) return qcFill(n);
+    qBusy = true;
+    gsap.timeline({ onComplete: () => { qBusy = false; } })
+      .to(qcCard, { rotationY: 90, scale: 0.94, duration: 0.28, ease: "power2.in" })
+      .add(() => qcFill(n))
+      .set(qcCard, { rotationY: -90 })
+      .to(qcCard, { rotationY: 0, scale: 1, duration: 0.5, ease: "back.out(1.5)" });
+  };
+  qrBtns.forEach((b) => b.addEventListener("click", () => openQc(+b.dataset.qr)));
+  $("#qcTurn").addEventListener("click", turnQc);
+  $$("[data-qc-close]").forEach((b) => b.addEventListener("click", closeQc));
+  ["wheel", "touchmove"].forEach((t) => qc.addEventListener(t, (e) => e.preventDefault(), { passive: false }));
+  addEventListener("keydown", (e) => {
+    if (!qOpen) return;
+    if (e.key === "Escape") closeQc();
+    else if (e.key === "ArrowLeft" || e.key === "ArrowRight") { e.preventDefault(); turnQc(); }
+    else if (e.key === "Tab") { e.preventDefault(); (document.activeElement === $("#qcTurn") ? $(".qc-close") : $("#qcTurn")).focus(); }
+  });
   const keySvg = `<svg class="key" viewBox="0 0 40 110" aria-hidden="true"><defs><linearGradient id="kg" x1="0" x2="1"><stop offset="0" stop-color="#9aa2b4"/><stop offset=".5" stop-color="#eef1f6"/><stop offset="1" stop-color="#9aa2b4"/></linearGradient></defs><circle cx="20" cy="18" r="15" fill="url(#kg)"/><circle cx="20" cy="14" r="5" fill="#06225F"/><path d="M15 32h10v60l-5 8-5-8z" fill="url(#kg)"/><path d="M25 62h7v6h-7zM25 74h5v6h-5z" fill="url(#kg)"/></svg>`;
   const head = (b) => `<div class="no">${b.no}</div><div class="tt">${esc(b.title)}</div><div class="zh">${esc(b.zh)}</div>`;
   const obj = {

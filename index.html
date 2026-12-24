@@ -243,6 +243,22 @@
   <div class="th-box" id="thBox"><video id="big" playsinline webkit-playsinline controls preload="none" poster="media/comi-film-poster.jpg" src="media/comi-film.mp4"></video></div>
   <button class="th-close" id="thClose" aria-label="关闭">关闭 ✕</button>
 </div>
+<div class="qc" id="qc" role="dialog" aria-modal="true" aria-label="二维码名片" aria-hidden="true">
+  <div class="qc-bg" data-qc-close></div>
+  <div class="qc-card" id="qcCard">
+    <div class="qc-face qc-front">
+      <div class="qc-bar"><span>Connect &amp; Follow</span><span class="mono" id="qcNo"></span></div>
+      <div class="qc-in">
+        <h3 id="qcName"></h3>
+        <img id="qcImg" alt="" width="420" height="420">
+        <p id="qcCap"></p>
+        <button type="button" class="qc-turn" id="qcTurn"></button>
+      </div>
+    </div>
+    <div class="qc-face qc-back" aria-hidden="true"><b>Leona<br><em>Liu</em></b><span>Let's connect.</span></div>
+  </div>
+  <button type="button" class="qc-close" data-qc-close>关闭 ✕</button>
+</div>
 <div class="lb" id="lb" data-lenis-prevent role="dialog" aria-modal="true" aria-label="作品大图" aria-hidden="true">
   <div class="lb-bg" data-lb-close></div>
   <figure class="lb-fig"><img id="lbImg" alt=""><figcaption><span id="lbCap"></span><span class="mono" id="lbNo"></span></figcaption></figure>
