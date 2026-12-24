@@ -662,7 +662,7 @@
         ${b.mascot ? `<div class="cover mc" aria-hidden="true"><span class="mc-comma">,</span><span class="mc-bub">Hi，我是 COMI</span><img src="${esc(b.mascot)}" alt=""><span class="mc-shadow"></span><span class="mc-tag mono">COMMA + I</span></div>` : b.img ? `<img class="cover" src="${esc(b.img)}" alt="" loading="lazy">` : ""}
         <ul>${(b.list || []).map((x, i) => `<li><b>0${i + 1}</b>${esc(x)}</li>`).join("")}</ul></div></div>`,
     id: (b) => `<div class="ring"></div><div class="strap"></div><div class="obj"><div class="inner"><div class="mini">L</div>
-        <div>${head(b)}</div><div class="row2"><span>${esc(b.sub || "")}</span><span>→</span></div></div></div>`,
+        <div>${head(b)}</div><span class="id-go">→</span><ul>${b.brands.map(([n, zh, c]) => `<li><i style="background:${c}"></i><span>${esc(n)}</span><em>${esc(zh)}</em></li>`).join("")}</ul></div></div>`,
     oval: (b) => `<div class="ring"></div><div class="obj">${head(b)}<div class="chips">${(b.chips || []).map((c) => `<span>${esc(c)}</span>`).join("")}</div><div class="go" style="margin-top:10px">→</div></div>`,
     mail: (b) => `<div class="ring"></div><div class="obj"><div class="inner"><div class="stamp">✦</div>${head(b)}<div class="ln">${esc(S.email)}</div></div></div>`,
   };

@@ -165,7 +165,14 @@
 .k-id .obj{width:100%;max-width:230px;border-radius:12px;background:linear-gradient(180deg,#f3f5fa,#d9dfec);padding:10px;border:1px solid #fff}
 .k-id .inner{background:#fff;border-radius:6px;padding:12px;display:grid;grid-template-columns:48px 1fr;gap:10px;align-items:start;border:1px dashed rgba(9,49,141,.25)}
 .k-id .mini{width:48px;height:58px;border-radius:3px;background:var(--blue);display:flex;align-items:flex-end;justify-content:center;color:var(--pink);font-weight:700;font-size:20px;padding-bottom:4px}
-.k-id .row2{grid-column:1/-1;display:flex;justify-content:space-between;font-size:11px;border-top:1px solid var(--line);padding-top:6px}
+.k-id .inner{position:relative}
+.k-id .id-go{position:absolute;right:12px;top:10px;font-size:14px}
+.k-id ul{grid-column:1/-1;list-style:none;font-size:13px}
+.k-id li{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--line);white-space:nowrap}
+.k-id li:last-child{padding-bottom:2px}
+.k-id li i{flex:none;width:10px;height:10px;border-radius:3px}
+.k-id li span{font-weight:600}
+.k-id li em{margin-left:auto;font-style:normal;font-size:11px;opacity:.75}
 /* 04 椭圆吊牌 */
 .k-oval{margin-top:110px}
 .k-oval .obj{width:150px;height:200px;border-radius:50%;background:#fff;border:6px solid #dfe5f2;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px}
@@ -291,6 +298,9 @@
   .k-key,.k-id,.k-oval,.k-note,.k-mail{margin-top:0}
   .k-id .inner{grid-template-columns:32px minmax(0,1fr);gap:8px;padding:10px}
   .k-id .mini{width:32px;height:40px;font-size:15px}
+  .k-id ul{font-size:12px}
+  .k-id li{gap:6px;padding:7px 0}
+  .k-id li em,.k-id .id-go{display:none}
   .k-mail .stamp{width:26px;height:30px;right:7px;top:7px;font-size:12px}
   .k-mail .tt{margin-top:14px}
   .legend > *:not(.claim):not(.lg-qr):not(:first-child){display:none}
@@ -1081,7 +1091,6 @@ html.modal-open{overflow:hidden}
   .k-id .no,.k-mail .no{font-size:13px}
   .k-id .tt{font-size:23px;line-height:1.05}
   .k-id .zh,.k-mail .zh{font-size:13px;margin-top:4px}
-  .k-id .row2{font-size:12.5px;padding-top:10px}
 
   .k-mail{grid-area:mail;width:100%;max-width:310px;justify-self:center;align-self:end;margin:0}
   .k-mail .obj{max-width:none;padding:11px}
@@ -1099,3 +1108,15 @@ html.modal-open{overflow:hidden}
   .k-oval .zh{font-size:11px}
   .k-oval .chips span{font-size:9px;padding:1px 6px}
 }
+
+/* Brand Cases 卡片放大：列出三个品牌 */
+@media (min-width:1001px){
+  .pegs{grid-template-columns:.95fr 1.6fr 1.5fr 1fr 1.15fr}
+  .k-id{margin-top:26px}
+  .k-id .obj{max-width:280px;padding:12px;border-radius:14px}
+  .k-id .inner{grid-template-columns:56px minmax(0,1fr);gap:14px 12px;padding:16px 14px 12px}
+  .k-id .mini{width:56px;height:68px;font-size:24px}
+  .k-id .tt{font-size:18px}
+}
+@media (min-width:1101px){ .pegs{grid-template-columns:.8fr 1.7fr 1.5fr .95fr 1.15fr} }
+.k-id .zh{text-wrap:balance}
