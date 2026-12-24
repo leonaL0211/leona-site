@@ -144,12 +144,13 @@
 .k-key .obj{width:110px;height:220px;border-radius:26px;background:linear-gradient(160deg,rgba(255,180,222,.96),var(--pink) 55%,#f47cbd);border:1px solid rgba(255,255,255,.6);padding:42px 14px 16px;display:flex;flex-direction:column;position:relative}
 .k-key .obj::before{content:"";position:absolute;left:50%;top:7px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--blue-d);box-shadow:inset 0 1px 2px rgba(0,0,0,.5)}
 .k-key .obj{z-index:1}
-.kr-box{position:relative;width:0;height:39px;margin-top:-12px}
-.kr{position:absolute;left:-90px;top:-16px;width:180px;height:120px;max-width:none;overflow:visible;pointer-events:none}
-.kr-f{z-index:2;filter:drop-shadow(0 2px 2px rgba(6,18,46,.35))}
-.kr-key{transform:rotate(40deg)}
-.pend.swing .kr-key{animation:keySwing 1.5s cubic-bezier(.36,.07,.19,.97)}
-@keyframes keySwing{0%,100%{transform:rotate(40deg)}18%{transform:rotate(52deg)}38%{transform:rotate(34deg)}58%{transform:rotate(45deg)}78%{transform:rotate(38deg)}}
+.k-key{transform-origin:calc(50% - 18px) 0}
+.kr-box{position:relative;width:0;height:78px;margin-top:-12px}
+.kr{position:absolute;left:-90px;top:-17px;width:180px;height:160px;max-width:none;overflow:visible;pointer-events:none}
+.kr-f{z-index:2;filter:drop-shadow(0 3px 3px rgba(6,18,46,.35))}
+.kr-key{transform:rotate(20deg)}
+.pend.swing .kr-key{animation:keySwing 1.6s cubic-bezier(.36,.07,.19,.97)}
+@keyframes keySwing{0%,100%{transform:rotate(20deg)}18%{transform:rotate(31deg)}38%{transform:rotate(15deg)}58%{transform:rotate(25deg)}78%{transform:rotate(18deg)}}
 /* 02 透明亚克力展示框 */
 .k-frame .obj{width:100%;max-width:300px;border-radius:12px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.6);padding:12px;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
 .k-frame .inner{background:#fff;border-radius:6px;padding:16px 14px 14px}

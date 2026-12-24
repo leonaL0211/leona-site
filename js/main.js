@@ -637,10 +637,24 @@
     else if (e.key === "ArrowLeft" || e.key === "ArrowRight") { e.preventDefault(); turnQc(); }
     else if (e.key === "Tab") { e.preventDefault(); (document.activeElement === $("#qcTurn") ? $(".qc-close") : $("#qcTurn")).focus(); }
   });
-  // 钥匙圈：坐标原点在吊牌上沿正中。整圈画在吊牌后面（ringBack），左半圈再画到前面（ringFront），
-  // 于是圆环看起来真的从吊牌孔和钥匙孔里穿过去
-  const ringBack = `<svg class="kr kr-b" viewBox="-90 -55 180 120" aria-hidden="true"><defs><linearGradient id="kg" gradientUnits="userSpaceOnUse" x1="-28" y1="-39" x2="28" y2="17"><stop offset="0" stop-color="#eef1f6"/><stop offset=".45" stop-color="#aab2c4"/><stop offset=".6" stop-color="#e6e9f0"/><stop offset="1" stop-color="#9aa2b4"/></linearGradient><linearGradient id="kh" x1="0" x2="1"><stop offset="0" stop-color="#9aa2b4"/><stop offset=".5" stop-color="#e6e9f0"/><stop offset="1" stop-color="#9aa2b4"/></linearGradient><linearGradient id="kk" gradientUnits="userSpaceOnUse" x1="-14" x2="14"><stop offset="0" stop-color="#a3abbd"/><stop offset=".5" stop-color="#f1f3f8"/><stop offset="1" stop-color="#a3abbd"/></linearGradient></defs><rect x="-4" y="-52" width="8" height="15" rx="2" fill="url(#kh)"/><circle cx="0" cy="-11" r="26" fill="none" stroke="url(#kg)" stroke-width="4"/></svg>`;
-  const ringFront = `<svg class="kr kr-f" viewBox="-90 -55 180 120" aria-hidden="true"><g transform="translate(-23.6 -22)"><g class="kr-key"><path fill="url(#kk)" fill-rule="evenodd" d="M0-7.5a13.5 13.5 0 0 1 4.5 26.2V70L0 77l-4.500-7V65h-6.500v-6h6.500v-4h-5v-6h5V18.700A13.500 13.500 0 0 1 0-7.500ZM0-6a6 6 0 1 0 0 12a6 6 0 1 0 0-12Z"/><path d="M0 24v42" stroke="#8d96aa" stroke-width="1.200" stroke-linecap="round" opacity=".55"/></g></g><path d="M7.500 13.900A26 26 0 0 1-23.600-22" fill="none" stroke="url(#kg)" stroke-width="4"/></svg>`;
+  // 钥匙圈分两个：大圈挂在钩子上、直接穿着钥匙；细长的小圈一头扣大圈、一头扣吊牌。坐标原点在吊牌上沿正中。
+  // 每个圈先整圈画在后面，再把左半边画到前面，前后遮挡就像真的穿过去
+  const KR = 'viewBox="-90 -95 180 160" aria-hidden="true"';
+  const ringBack = `<svg class="kr kr-b" ${KR}><defs>
+    <linearGradient id="kg" gradientUnits="userSpaceOnUse" x1="-38" y1="-78" x2="2" y2="-38"><stop offset="0" stop-color="#f4f6fa"/><stop offset=".4" stop-color="#a4adc0"/><stop offset=".6" stop-color="#eef1f6"/><stop offset="1" stop-color="#98a1b5"/></linearGradient>
+    <linearGradient id="ko" gradientUnits="userSpaceOnUse" x1="-10" y1="0" x2="10" y2="0"><stop offset="0" stop-color="#f1f3f8"/><stop offset=".5" stop-color="#a4adc0"/><stop offset="1" stop-color="#dfe4ee"/></linearGradient>
+    <linearGradient id="kh" x1="0" x2="1"><stop offset="0" stop-color="#9aa2b4"/><stop offset=".5" stop-color="#e6e9f0"/><stop offset="1" stop-color="#9aa2b4"/></linearGradient>
+    <linearGradient id="kk" gradientUnits="userSpaceOnUse" x1="-18" y1="-10" x2="18" y2="30"><stop offset="0" stop-color="#f6f7fa"/><stop offset=".5" stop-color="#c3cad7"/><stop offset="1" stop-color="#a2abbd"/></linearGradient></defs>
+    <g transform="translate(-3.2 -15) rotate(-6.5)"><ellipse rx="10" ry="33.5" fill="none" stroke="url(#ko)" stroke-width="3.2"/></g>
+    <circle cx="-18" cy="-58" r="20" fill="none" stroke="url(#kg)" stroke-width="4"/>
+    <rect x="-22" y="-92" width="8" height="17" rx="2.500" fill="url(#kh)"/></svg>`;
+  const ringFront = `<svg class="kr kr-f" ${KR}>
+    <g transform="translate(-3.2 -15) rotate(-6.5)"><path d="M0-33.500A10 33.500 0 0 0 0 33.500A10 33.500 0 0 0 6 26.800" fill="none" stroke="url(#ko)" stroke-width="3.2"/></g>
+    <g transform="translate(-26.5 -39.9)"><g class="kr-key">
+      <path fill="url(#kk)" stroke="#8b94a8" stroke-width=".6" fill-rule="evenodd" d="M-9-10H9Q16-10 17-3L18 14Q18 22 11 26L6 29V84L1 91L-4 86L-6 82L-2.500 78L-6 73L-3 69L-6.500 63L-3 59L-6 54L-3.500 50L-6 46V29L-11 26Q-18 22-18 14L-17-3Q-16-10-9-10ZM0-5.500a5.500 5.500 0 1 0 0 11a5.500 5.500 0 1 0 0-11Z"/>
+      <path d="M2 31V80" stroke="#8791a6" stroke-width="1.6" stroke-linecap="round" opacity=".6"/><path d="M3.600 31V80" stroke="#fff" stroke-width=".8" stroke-linecap="round" opacity=".7"/>
+      <text x="0" y="17.500" text-anchor="middle" font-size="6" font-weight="600" letter-spacing=".8" fill="#8791a6">LEONA</text></g></g>
+    <path d="M-21.500-38.300A20 20 0 0 1-37.300-52.800" fill="none" stroke="url(#kg)" stroke-width="4"/></svg>`;
   const head = (b) => `<div class="no">${b.no}</div><div class="tt">${esc(b.title)}</div><div class="zh">${esc(b.zh)}</div>`;
   const obj = {
     key: (b) => `<div class="kr-box">${ringBack}${ringFront}</div><div class="obj">${head(b)}<div class="go">→</div></div>`,
